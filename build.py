@@ -17,7 +17,7 @@ VERSAO = format(int((Path(__file__).parent / "assets" / "site.css").stat().st_mt
 EMPRESA = {
     "nome": "AMPLA",
     "nome_completo": "AMPLA — Climatização e Tecnologia",
-    "slogan": "Conforto, eficiência e tecnologia para o seu espaço",
+    "slogan": "A temperatura certa em cada divisão",
     "telefone": "+351 913 975 787",
     "tel_link": "+351913975787",
     "whatsapp": "351913975787",
@@ -277,7 +277,7 @@ AREAS = [
      "description": "Climatização para casas e empresas: reparação, manutenção e instalação de ar condicionado e sistemas VRV/VRF em Lisboa, Margem Sul, Santa Maria da Feira e Algarve.",
      "h1": "Climatização para casas, empresas e edifícios",
      "lead": "Instalamos, reparamos e mantemos ar condicionado e sistemas VRV/VRF. Explique o que se passa e indicamos o serviço certo.",
-     "intro_t": "Temperatura certa em cada divisão",
+     "intro_t": "Tudo começa por medir bem",
      "intro": ["Um bom sistema de climatização começa no dimensionamento. A área, a exposição solar, o isolamento e o uso do espaço decidem a potência e o tipo de equipamento.",
                "Depois da instalação, a manutenção regular mantém o rendimento, controla o consumo e evita avarias nos dias de maior calor."],
      "guia": [("O ar condicionado não arrefece, pinga ou faz ruído", "reparacao-ar-condicionado"),
@@ -374,19 +374,15 @@ def cabecalho(atual):
         return (f'<li class="has-sub">{ligacao}<button type="button" aria-expanded="false" aria-label="Ver serviços de {a["nome"].lower()}">'
                 f'{ic("chev", chr(32) + "class=" + chr(34) + "chev" + chr(34))}</button><div class="sub">{sub}</div></li>')
     return f"""<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
-<div class="topbar"><div class="wrap">
-  <div class="tb-left"><a href="tel:{EMPRESA['tel_link']}">{ic('phone')}{EMPRESA['telefone']}</a><a class="tb-hide" href="mailto:{EMPRESA['email']}">{ic('mail')}{EMPRESA['email']}</a></div>
-  <span class="tb-hide">{ic('pin')}Lisboa · Santa Maria da Feira · Algarve</span>
-</div></div>
 <header class="site-header"><div class="wrap nav">
-  <a href="/" class="logo" aria-label="AMPLA, página inicial"><img class="logo-mark" src="/assets/ampla-simbolo.svg" alt="" width="36" height="50"><span><b>Ampla</b><small>Climatização e Tecnologia</small></span></a>
+  <a href="/" class="logo" aria-label="Ampla, página inicial"><img class="logo-mark" src="/assets/ampla-simbolo-cor.svg" alt="" width="36" height="50"><span><b>Ampla</b><small>Climatização e Tecnologia</small></span></a>
   <ul class="menu" id="menu">
     {item('Início', '/', 'inicio', ' class="so-movel"')}
     {''.join(item_area(a) for a in AREAS)}
     {item('Sobre', '/sobre/', 'sobre')}
     {item('Contactos', '/contactos/', 'contactos')}
   </ul>
-  <div class="nav-cta"><a class="btn btn-blue" href="/contactos/">Pedir orçamento</a>
+  <div class="nav-cta"><a class="nav-tel" href="tel:{EMPRESA['tel_link']}">{EMPRESA['telefone'].replace('+351 ', '')}</a><a class="btn btn-blue" href="/contactos/">Pedir orçamento</a>
   <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">{ic('menu')}</button></div>
 </div></header>"""
 
@@ -400,7 +396,7 @@ def rodape():
   <div class="foot">
     <div class="foot-about">
       <a href="/" class="logo"><img class="logo-mark" src="/assets/ampla-simbolo.svg" alt="" width="36" height="50"><span><b>Ampla</b><small>Climatização e Tecnologia</small></span></a>
-      <p>{EMPRESA['slogan']}. Venda, instalação, mão de obra e assistência técnica desde {EMPRESA['fundacao']}.</p>
+      <p>Instalamos, reparamos e cuidamos de ar condicionado, aquecimento e energia solar.</p>
       <a class="btn btn-blue" href="{wa('Olá AMPLA, pretendo informações sobre climatização.')}" target="_blank" rel="noopener">{ic('wa')}Falar no WhatsApp</a>
     </div>
     <div>{coluna(AREAS[0])}</div>
@@ -442,7 +438,7 @@ def pagina(caminho, title, description, corpo, atual, schemas=(), imagem=None, t
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Montserrat:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
 {pre}
 <script>document.documentElement.className="js"</script>
 <link rel="stylesheet" href="/assets/site.css?v={VERSAO}">
@@ -481,7 +477,7 @@ def bloco_zonas(h="Onde trabalhamos"):
 <a href="https://www.google.com/maps/search/?api=1&query={escape(m['rua'] + ', ' + m['cp'] + ' ' + m['cidade'])}" target="_blank" rel="noopener">Ver no mapa</a></div>""" for m in EMPRESA["moradas"])
     return f"""<section class="section grey"><div class="wrap">
   <div class="head reveal"><h2>{h}</h2>
-  <p>Atendemos em Lisboa, Margem Sul, Setúbal, Sintra, Cascais, Santa Maria da Feira e região, bem como no Algarve e zonas próximas.</p></div>
+  <p>Temos morada em Lisboa e em Santa Maria da Feira, e fazemos serviço nestas zonas.</p></div>
   <div class="zones reveal">{zonas}</div>
   <div class="offices reveal">{mor}</div>
 </div></section>"""
@@ -538,7 +534,7 @@ def hero_interior(h1, lead, img, migalhas, eyebrow, ctas=True):
 <a class="btn btn-line" href="tel:{EMPRESA['tel_link']}">{ic('phone')}Ligar {EMPRESA['telefone']}</a></div>""" if ctas else ""
     return f"""<section class="page-hero"><div class="hero-bg" style="background-image:url('{foto(img, 1800, 65)}')"></div>
 <div class="wrap"><nav aria-label="Migalhas"><ol class="crumbs">{crumbs}</ol></nav>
-{f"<span class=eyebrow>{eyebrow}</span>" if eyebrow else ""}<h1>{h1}</h1><p class="lead">{lead}</p>{botoes}</div></section>"""
+<h1>{h1}</h1><p class="lead">{lead}</p>{botoes}</div></section>"""
 
 
 def aside(atual=None):
@@ -558,13 +554,12 @@ def aside(atual=None):
 
 def grelha_areas():
     out = []
-    for i, a in enumerate(AREAS):
-        links = "".join(f'<li><a href="/{sl}/">{POR_SLUG[sl]["nome"]}{ic("arrow")}</a></li>' for sl in a["servicos"]) if len(a["servicos"]) > 1 else ""
-        out.append(f"""<article class="area{' area-larga' if i == 0 else ''} reveal">
-  <a class="area-foto" href="{a['url']}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="{foto(a['img'], 1300 if i == 0 else 900)}" alt="" width="1300" height="860"></a>
-  <div class="area-txt"><h3><a href="{a['url']}">{a['nome']}</a></h3><p>{a['desc']}</p>
-  {f'<ul class="area-links">{links}</ul>' if links else ''}
-  <a class="area-ver" href="{a['url']}">Ver {a['nome'].lower()} {ic('arrow')}</a></div>
+    for a in AREAS:
+        links = "".join(f'<li><a href="/{sl}/">{POR_SLUG[sl]["nome"]}{ic("arrow")}</a></li>' for sl in a["servicos"])
+        out.append(f"""<article class="area reveal">
+  <a class="area-foto" href="{a['url']}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="{foto(a['img'], 900)}" alt="" width="900" height="675"></a>
+  <h3><a href="{a['url']}">{a['nome']}</a></h3><p>{a['desc']}</p>
+  <ul class="area-links">{links}</ul>
 </article>""")
     return "\n".join(out)
 
@@ -578,97 +573,77 @@ def faixa_palavras():
 
 def form_rapido():
     opcoes = "".join(f"<option>{s['nome']}</option>" for s in SERVICOS)
-    return f"""<form class="quick js-pedido" novalidate>
-  <h2>Pedido rápido</h2>
-  <p>Deixe o contacto e respondemos com o próximo passo.</p>
-  <label class="sr" for="q-nome">Nome</label><input id="q-nome" name="nome" placeholder="O seu nome" autocomplete="name" required>
-  <label class="sr" for="q-tel">Telefone</label><input id="q-tel" name="telefone" type="tel" inputmode="tel" placeholder="Telefone" autocomplete="tel" required>
-  <label class="sr" for="q-serv">Serviço</label><select id="q-serv" name="servico">{opcoes}</select>
-  <label class="sr" for="q-local">Localidade</label><input id="q-local" name="localidade" placeholder="Localidade" list="q-zonas">
+    return f"""<form class="pedido js-pedido" novalidate aria-labelledby="pedido-t">
+  <div class="pedido-txt"><h2 id="pedido-t">Peça o seu orçamento</h2><p>Preencha e envie. Continuamos a conversa no WhatsApp.</p></div>
+  <div class="campo"><label for="q-nome">Nome</label><input id="q-nome" name="nome" autocomplete="name" required></div>
+  <div class="campo"><label for="q-tel">Telefone</label><input id="q-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+  <div class="campo"><label for="q-serv">Serviço</label><select id="q-serv" name="servico">{opcoes}</select></div>
+  <div class="campo"><label for="q-local">Localidade</label><input id="q-local" name="localidade" list="q-zonas"></div>
   <datalist id="q-zonas">{''.join(f"<option>{z}</option>" for z in EMPRESA['zonas'])}</datalist>
-  <button type="submit" class="btn btn-blue" data-via="wa">{ic('wa')}Enviar pelo WhatsApp</button>
-  <p class="err" role="alert">Indique o nome e o telefone.</p>
-  <p class="quick-tel">Ou ligue: <a href="tel:{EMPRESA['tel_link']}">{EMPRESA['telefone']}</a></p>
+  <button type="submit" class="btn btn-blue" data-via="wa">Enviar pedido</button>
+  <p class="err" role="alert">Falta o nome ou o telefone.</p>
 </form>"""
 
 
 def segmentos():
-    seg = [("Casas e apartamentos", "Conforto no verão e no inverno, com equipamentos à medida de cada divisão.", "1761330440311-16e160cad236", "Sala com ar condicionado na parede"),
-           ("Lojas e escritórios", "Climatização que acompanha o horário e o movimento do seu negócio.", "1776860150250-757406c52438", "Unidades exteriores na fachada de um edifício"),
-           ("Hotéis e edifícios", "Sistemas centralizados, com controlo por zona e manutenção programada.", "1776860154052-d91c90b25c59", "Fila de unidades exteriores junto a um edifício")]
+    seg = [("Em casa", "Quartos frescos para dormir, sala quente no inverno e água quente sempre pronta.", "1765274993134-0cd145a53485", "Sala de estar clara e confortável"),
+           ("No seu negócio", "Clientes e equipa confortáveis, do abrir ao fechar da porta.", "1776860150250-757406c52438", "Unidades exteriores na fachada de um edifício"),
+           ("No edifício inteiro", "Cada piso com a sua temperatura, tudo ligado ao mesmo sistema.", "1776860154052-d91c90b25c59", "Fila de unidades exteriores junto a um edifício")]
     return "".join(f"""<div class="seg reveal"><img loading="lazy" src="{foto(i, 800)}" alt="{alt}" width="800" height="600">
 <h3>{n}</h3><p>{d}</p></div>""" for n, d, i, alt in seg)
 
 
 # ----------------------------------------------------------------- páginas
 FAQ_INICIO = [
-    ("Em que zonas trabalham?", "Lisboa e arredores, Margem Sul e Setúbal, Sintra e Cascais, Santa Maria da Feira e região, e Algarve."),
-    ("O pedido de orçamento tem compromisso?", "Não. Se for preciso fazer um diagnóstico no local, informamos antes de marcar."),
-    ("Instalam equipamento comprado por mim?", "Envie-nos a marca, o modelo e fotografias do local. Confirmamos se o equipamento é adequado ao espaço e orçamentamos a instalação."),
-    ("Como posso acelerar o pedido?", "Envie por WhatsApp a localidade, a marca, o modelo, o que está a acontecer e, se possível, fotografias do equipamento."),
+    ("Quanto custa instalar ar condicionado?", "Depende da área, do número de divisões e do percurso das tubagens. Envie fotografias do espaço e preparamos uma proposta, sem compromisso."),
+    ("O meu equipamento avariou. O que devo enviar?", "A marca, o modelo e uma fotografia da unidade ou do código de erro. Com isso percebemos mais depressa o que se passa."),
+    ("Vale a pena reparar um equipamento antigo?", "Nem sempre. Depois do diagnóstico, dizemos quanto custa reparar e quanto custa trocar, e a decisão é sua."),
+    ("Chegam à minha zona?", "Trabalhamos em Lisboa, Margem Sul, Setúbal, Sintra, Cascais, Santa Maria da Feira e Algarve. Se está perto de uma destas zonas, pergunte-nos."),
 ]
+HERO_INICIO = "1761330440311-16e160cad236"
 
 
 def gerar_inicio():
-    s0 = SERVICOS[0]
     corpo = f"""
-<section class="hero"><div class="hero-bg" style="background-image:url('{foto(s0['hero'], 2000, 68)}')" role="img" aria-label="Técnico a fazer manutenção de um ar condicionado"></div>
-<div class="wrap hero-grid">
-  <div>
-    <span class="eyebrow">Climatização e Tecnologia desde {EMPRESA['fundacao']}</span>
-    <h1>Conforto, eficiência e <em>tecnologia</em> para o seu espaço.</h1>
-    <p class="lead">Instalação, reparação e manutenção de ar condicionado, bombas de calor e sistemas solares, em Lisboa, Margem Sul, Santa Maria da Feira e Algarve.</p>
-    <div class="btns">
-      <a class="btn btn-blue" href="{wa('Olá AMPLA, pretendo informações sobre climatização.')}" target="_blank" rel="noopener">{ic('wa')}Falar no WhatsApp</a>
-      <a class="btn btn-line" href="tel:{EMPRESA['tel_link']}">{ic('phone')}Ligar {EMPRESA['telefone']}</a>
-    </div>
+<section class="abre"><div class="abre-txt">
+    <h1>A temperatura certa em cada divisão.</h1>
+    <p>Instalamos, reparamos e cuidamos do ar condicionado, do aquecimento e da água quente da sua casa ou empresa.</p>
+    <div class="btns"><a class="btn btn-blue" href="#pedido">Pedir orçamento</a>
+    <a class="btn btn-claro" href="{wa('Olá Ampla, pretendo informações.')}" target="_blank" rel="noopener">{ic('wa')}Falar no WhatsApp</a></div>
   </div>
-  {form_rapido()}
-</div></section>
+  <div class="abre-foto"><img src="{foto(HERO_INICIO, 1400, 75)}" alt="Sala com ar condicionado instalado na parede" width="1400" height="1100" fetchpriority="high"></div>
+</section>
+<section class="faixa-pedido" id="pedido"><div class="wrap">{form_rapido()}</div></section>
 {faixa_palavras()}
 
 <section class="section" id="areas"><div class="wrap">
-  <div class="head-split reveal"><h2>O que precisa de resolver?</h2>
-  <p>Escolha a área. Em cada página encontra os serviços, os sinais de avaria e a forma de pedir ajuda.</p></div>
+  <div class="topo reveal"><h2>Escolha por onde começar</h2><p>Três áreas, cada uma com a sua página e os seus serviços.</p></div>
   <div class="areas">{grelha_areas()}</div>
 </div></section>
 
 <section class="section grey"><div class="wrap">
-  <div class="head-split reveal"><h2>Para casas, negócios e edifícios</h2>
-  <p>Avaliamos a área, o isolamento e o uso do espaço antes de propor um equipamento.</p></div>
+  <div class="topo reveal"><h2>Pensado para o sítio onde está</h2><p>Uma casa, uma loja e um edifício não precisam do mesmo. Começamos por perceber como usa o espaço.</p></div>
   <div class="segs">{segmentos()}</div>
 </div></section>
 
-<section class="section"><div class="wrap split">
-  <div class="split-media reveal"><img loading="lazy" src="{foto('1792799881226-e841c0f9c125', 1100)}" alt="Mãos de um técnico a ligar uma unidade exterior" width="1100" height="880"></div>
-  <div class="reveal"><h2 class="h2">Primeiro o diagnóstico, depois o orçamento.</h2>
-    <p class="lead-sm">Trabalhamos desde {EMPRESA['fundacao']} em venda e instalação, fornecimento de mão de obra e assistência técnica. Explicamos o que encontrámos e o que recomendamos antes de avançar.</p>
-    <ul class="checks">
-      <li>{ic('check')}<div><b>Sabe o que está a pagar</b><span>O orçamento é apresentado antes de qualquer trabalho.</span></div></li>
-      <li>{ic('check')}<div><b>Reparar ou substituir</b><span>Comparamos as duas opções quando a avaria o justifica.</span></div></li>
-      <li>{ic('check')}<div><b>Equipamento testado</b><span>O trabalho só termina depois de o sistema estar a funcionar.</span></div></li>
-    </ul>
-    <a class="btn btn-black" href="/sobre/">Conhecer a AMPLA</a></div>
-</div></section>
-
 <section class="section dark"><div class="wrap">
-  <div class="head reveal"><h2>Como pedir assistência</h2></div>
+  <div class="topo reveal"><h2>Quatro passos, sem complicações</h2><p>Sabe sempre em que ponto está o seu pedido.</p></div>
   <ol class="passos">
-    <li class="reveal"><h3>Envie o pedido</h3><p>Por WhatsApp, telefone ou formulário. Indique a zona, o equipamento e o problema.</p></li>
-    <li class="reveal"><h3>Avaliamos</h3><p>Com as suas fotografias ou numa visita técnica, conforme o caso.</p></li>
-    <li class="reveal"><h3>Recebe o orçamento</h3><p>Decide com calma, sem compromisso.</p></li>
-    <li class="reveal"><h3>Fazemos o trabalho</h3><p>Instalamos ou reparamos, testamos e explicamos como usar.</p></li>
+    <li class="reveal"><h3>Fale connosco</h3><p>Diga-nos onde está e o que precisa. Uma fotografia ajuda muito.</p></li>
+    <li class="reveal"><h3>Vemos o caso</h3><p>À distância, quando chega, ou com uma visita ao local.</p></li>
+    <li class="reveal"><h3>Recebe o preço</h3><p>Antes de começarmos. Só avança se quiser.</p></li>
+    <li class="reveal"><h3>Fica a funcionar</h3><p>Testamos tudo consigo e explicamos como tirar partido do equipamento.</p></li>
   </ol>
 </div></section>
 
 {bloco_zonas()}
-{bloco_faq(FAQ_INICIO)}
-{bloco_cta()}
+{bloco_faq(FAQ_INICIO, "Antes de nos ligar")}
+{bloco_cta("Vamos tratar disso?", "Conte-nos o que precisa. Uma mensagem chega para começar.")}
 """
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": EMPRESA["nome_completo"], "url": f"{DOMINIO}/", "inLanguage": "pt-PT"}
     return pagina("/", "AMPLA | Climatização, Ar Condicionado e Bombas de Calor em Lisboa",
                   "AMPLA — Climatização e Tecnologia: reparação e instalação de ar condicionado, bombas de calor, VRV/VRF, painéis solares e caldeiras em Lisboa, Margem Sul, Santa Maria da Feira e Algarve.",
-                  corpo, "inicio", [site, schema_faq(FAQ_INICIO)], preload=foto(s0["hero"], 2000, 68))
+                  corpo, "inicio", [site, schema_faq(FAQ_INICIO)], preload=foto(HERO_INICIO, 1400, 75))
 
 
 def gerar_area(a):
@@ -756,13 +731,13 @@ def gerar_servico(s):
 def gerar_sobre():
     migalhas = [("Início", "/"), ("Sobre", "/sobre/")]
     corpo = f"""
-{hero_interior('Sobre a AMPLA', EMPRESA['slogan'] + '. Desde ' + EMPRESA['fundacao'] + ' a cuidar da climatização de casas, empresas e espaços comerciais.', '1642749776312-aa42ce20c9f5', migalhas, 'Quem somos')}
+{hero_interior('Sobre a AMPLA', 'Uma equipa técnica que trata do frio, do calor e da água quente desde ' + EMPRESA['fundacao'] + '.', '1642749776312-aa42ce20c9f5', migalhas, 'Quem somos')}
 <section class="section"><div class="wrap split">
   <div class="split-media reveal"><img loading="lazy" src="{foto('1792799888905-8696bd32a11a', 1000)}" alt="Técnico a reparar uma unidade exterior de ar condicionado" width="1000" height="800">
     <div class="badge"><b>{EMPRESA['fundacao']}</b><span>Fundação da AMPLA</span></div></div>
-  <div class="reveal"><span class="eyebrow">AMPLA — Climatização e Tecnologia</span><h2 class="h2">Conforto, eficiência e tecnologia para o seu espaço.</h2>
-    <p class="lead-sm">A AMPLA foi fundada em {EMPRESA['fundacao']} e é especializada em instalação, reparação e manutenção de ar condicionado, bombas de calor, VRV/VRF, painéis solares, caldeiras, esquentadores e aquecimento de águas.</p>
-    <p class="lead-sm" style="margin-top:14px">Trabalhamos para casas, empresas e espaços comerciais, com venda e instalação, fornecimento de mão de obra e assistência técnica em climatização e eficiência energética. Em cada trabalho procuramos a solução mais adequada às características do espaço e às necessidades do cliente.</p>
+  <div class="reveal"><h2 class="h2">Gostamos de deixar as coisas a funcionar.</h2>
+    <p class="lead-sm">A Ampla nasceu em {EMPRESA['fundacao']}. Hoje instalamos e reparamos ar condicionado, bombas de calor, sistemas VRV/VRF, painéis solares, caldeiras e esquentadores.</p>
+    <p class="lead-sm" style="margin-top:14px">Tanto vamos a um apartamento com uma só unidade como a um edifício com dezenas. Em todos começamos da mesma forma: ouvir, medir e só depois propor.</p>
   </div>
 </div></section>
 <section class="section dark"><div class="wrap">
@@ -864,7 +839,7 @@ def data_pt(iso):
 
 def gerar_404():
     corpo = f"""<section class="section" style="min-height:60vh;display:flex;align-items:center"><div class="wrap center" style="text-align:center">
-<span class="eyebrow">Erro 404</span><h1 class="h2" style="font-size:clamp(2rem,4vw,3rem)">Página não encontrada</h1>
+<h1 class="h2" style="font-size:clamp(2rem,4vw,3rem)">Página não encontrada</h1>
 <p class="lead-sm" style="margin:12px auto 28px;max-width:520px">A página que procura não existe ou mudou de endereço.</p>
 <div class="btns" style="justify-content:center"><a class="btn btn-blue" href="/">Ir para o início</a><a class="btn btn-black" href="/contactos/">Contactos</a></div>
 </div></section>"""

@@ -162,7 +162,7 @@ def palavra():
 def emblema():
     cima = arco(TAG, "Montserrat-600", 18, 84, 110, 110, .06, cor="#FFFFFF")
     baixo = arco("Desde 2016", "Montserrat-600", 16, 96, 110, 110, .06, baixo=True, cor="#FFFFFF")
-    nome, _ = texto("Ampla", "Montserrat-800", 110, 154, tam=32, cor="#FFFFFF", meio=True)
+    nome, _ = texto("Ampla", "Montserrat-800", 110, 152, tam=28, cor="#FFFFFF", meio=True)
     s = chama("e", "plana").replace("{B}", "{L}")
     return ('<circle cx="110" cy="110" r="107" fill="{N}"/><circle cx="110" cy="110" r="107" fill="none" stroke="{L}" stroke-width="3"/><circle cx="110" cy="110" r="72" fill="none" stroke="#FFFFFF" stroke-width="1.600"/>'
             + cima + baixo + f'<g transform="translate(67 43) scale(.86)">{s}</g>' + nome), (1, 1, 218, 218)
@@ -176,7 +176,7 @@ def emblema_gelo():
     br = "".join(f'<g transform="rotate({a} 110 75)"><path d="M110 75V53M104 58L110 64L116 58" {ST} stroke="#000" stroke-width="4.2"/></g>' for a in range(0, 360, 60))
     m = (f'<mask id="m10"><rect width="220" height="220" fill="#fff"/><circle cx="110" cy="110" r="70" fill="none" stroke="#000" stroke-width="2.500"/>{cima}{baixo}{nome}{br}'
          '<circle cx="24" cy="133" r="3.200"/><circle cx="196" cy="133" r="3.200"/><path d="M80 146H140" stroke="#000" stroke-width="3" stroke-linecap="round"/></mask>')
-    return m + '<circle cx="110" cy="110" r="108" fill="{B}" mask="url(#m10)"/>', (2, 2, 216, 216)
+    return m + '<circle cx="110" cy="110" r="106" fill="{F}"/><circle cx="110" cy="110" r="108" fill="{B}" mask="url(#m10)"/>', (2, 2, 216, 216)
 
 
 _aicone = ('<path d="M6 92L50 8L94 92" fill="none" stroke="{I}" stroke-width="17" stroke-linejoin="miter" stroke-miterlimit="6"/><rect x="38" y="66" width="24" height="15" fill="{B}"/>')
@@ -195,6 +195,7 @@ LOGOS = [
 
 
 def svg(corpo, vb, tema, margem=4):
+    corpo = corpo.replace("{F}", "none" if tema == "branco" else "#FFFFFF")
     x, y, w, h = vb; x -= margem; y -= margem; w += 2 * margem; h += 2 * margem
     for k, v in TEMAS[tema].items():
         corpo = corpo.replace("{" + k + "}", v)
@@ -237,5 +238,6 @@ print("10 logótipos em", SAIDA)
 
 RAIZ = Path(__file__).parent / "assets"
 (RAIZ / "ampla-simbolo.svg").write_text(svg(s_dela, (14, 0, 72, 100), "escuro", 0), encoding="utf-8")
+(RAIZ / "ampla-simbolo-cor.svg").write_text(svg(s_dela, (14, 0, 72, 100), "claro", 0), encoding="utf-8")
 (RAIZ / "ampla-logo.svg").write_text(svg(*dela(), "claro"), encoding="utf-8")
 (RAIZ / "favicon.svg").write_text(svg(s_simples, (0, 0, 100, 100), "claro", 2), encoding="utf-8")
