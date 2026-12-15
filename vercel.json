@@ -5,6 +5,7 @@
   "installCommand": null,
   "outputDirectory": ".",
   "trailingSlash": true,
+  "redirects": [{ "source": "/caldeiras-e-esquentadores/", "destination": "/caldeiras/", "permanent": true }],
   "headers": [
     {
       "source": "/(.*)",

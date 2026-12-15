@@ -150,7 +150,7 @@ SERVICOS = [
         "sinais": ["Falta de água quente ou demora a aquecer.", "Códigos de erro no painel.", "Ruído ou vibração anormal.",
                    "Consumo de eletricidade elevado.", "Desliga sozinha ou entra em bloqueio.", "Fugas de água junto ao depósito."],
         "faq": [
-            ("Vale a pena trocar o esquentador por uma bomba de calor?",
+            ("Vale a pena trocar a caldeira por uma bomba de calor?",
              "Em muitas casas sim: a bomba de calor gasta bastante menos energia para aquecer a mesma água. Avaliamos o consumo e o espaço disponível antes de recomendar."),
             ("A bomba de calor precisa de manutenção?",
              "Sim. Uma revisão anual verifica o circuito frigorífico, o ânodo do depósito, as ligações e os filtros, e evita avarias e perda de rendimento."),
@@ -216,32 +216,32 @@ SERVICOS = [
         "fotos": ["1694248407533-d74c41fb5b68", "1613665813446-82a78c468a1d"],
     },
     {
-        "slug": "caldeiras-e-esquentadores", "nome": "Caldeiras e esquentadores", "icone": "drop", "tag": "Águas quentes",
-        "title": "Caldeiras, Esquentadores e Aquecimento de Águas | AMPLA",
-        "description": "Instalação, manutenção e reparação de caldeiras, esquentadores e sistemas de aquecimento de águas e aquecimento central em Lisboa, Santa Maria da Feira e Algarve.",
-        "h1": "Caldeiras, esquentadores e aquecimento de águas",
-        "lead": "Água quente sem falhas e aquecimento central em bom estado. Instalamos, revemos e reparamos caldeiras e esquentadores.",
-        "hero": "1759148414485-5f624fe9d1ea", "card": "1594233078955-e1f73a02ebb2",
-        "resumo": "Manutenção, reparação, troca de peças e instalação de caldeiras, esquentadores e aquecimento central.",
+        "slug": "caldeiras", "nome": "Caldeiras", "icone": "drop", "tag": "Águas quentes",
+        "title": "Caldeiras e Aquecimento Central: Assistência Técnica | AMPLA",
+        "description": "Instalação, manutenção e reparação de caldeiras, sistemas de aquecimento de águas e aquecimento central em Lisboa, Santa Maria da Feira e Algarve.",
+        "h1": "Caldeiras e aquecimento central",
+        "lead": "Água quente sem falhas e aquecimento central em bom estado. Instalamos, revemos e reparamos caldeiras.",
+        "hero": "1650551182956-47efa0f90b64", "card": "1518276779712-dfdcb9daa7a1",
+        "resumo": "Manutenção, reparação, troca de peças e instalação de caldeiras e aquecimento central.",
         "fazemos": FAZEMOS,
-        "equipamentos": "Caldeiras elétricas e a gasóleo, esquentadores, aquecimento central, radiadores e termoacumuladores.",
+        "equipamentos": "Caldeiras elétricas e a gasóleo, aquecimento central, radiadores e termoacumuladores.",
         "seccoes": [
             ("Água quente quando precisa",
-             ["Um esquentador ou uma caldeira que falha deixa a casa sem água quente. Diagnosticamos a avaria, substituímos as peças necessárias ou indicamos o equipamento mais adequado quando a reparação não compensa."]),
+             ["Uma caldeira que falha deixa a casa sem água quente. Diagnosticamos a avaria, substituímos as peças necessárias ou indicamos o equipamento mais adequado quando a reparação não compensa."]),
             ("Revisão anual: segurança e economia",
              ["A revisão verifica a combustão, a exaustão, as ligações e os componentes de segurança. Um equipamento revisto é mais seguro, gasta menos e dura mais."]),
             ("Aquecimento central",
              ["Instalamos e mantemos sistemas de aquecimento central com radiadores ou piso radiante, com caldeira ou bomba de calor, e equilibramos o circuito para aquecer toda a casa por igual."]),
         ],
-        "sinais": ["A água sai morna ou a temperatura oscila.", "O esquentador não acende ou apaga sozinho.", "Radiadores frios em parte da casa.",
+        "sinais": ["A água sai morna ou a temperatura oscila.", "A caldeira não acende ou desliga-se sozinha.", "Radiadores frios em parte da casa.",
                    "Perda de pressão na caldeira.", "Cheiros ou ruídos anormais.", "Equipamento sem revisão há mais de um ano."],
         "faq": [
-            ("Com que frequência devo rever a caldeira ou o esquentador?",
+            ("Com que frequência devo rever a caldeira?",
              "Recomendamos uma revisão por ano, idealmente antes do inverno."),
-            ("Compensa reparar ou trocar o esquentador?",
+            ("Compensa reparar ou trocar a caldeira?",
              "Depende da idade e da avaria. Depois do diagnóstico dizemos com clareza se compensa reparar ou substituir, e apresentamos as duas opções."),
         ],
-        "fotos": ["1594233078955-e1f73a02ebb2", "1776860150272-653efc74193c"],
+        "fotos": ["1650551182991-b07558247564", "1518276779712-dfdcb9daa7a1"],
     },
     {
         "slug": "instalacao-ar-condicionado", "nome": "Instalação de ar condicionado", "icone": "snow", "tag": "Instalação",
@@ -301,29 +301,29 @@ AREAS = [
              ("Fazem manutenção para empresas?", "Sim. Combinamos um plano de visitas de acordo com o número e o tipo de equipamentos.")]},
     {"id": "aquecimento", "url": "/aquecimento-aguas-quentes/", "nome": "Aquecimento e águas quentes", "menu": "Aquecimento", "icone": "flame",
      "img": "1776860150305-108ed577d7d4", "alt": "Bomba de calor instalada no jardim de uma moradia",
-     "desc": "Manutenção, reparação e instalação de bombas de calor, caldeiras e esquentadores.",
-     "servicos": ["bombas-de-calor", "caldeiras-e-esquentadores"],
+     "desc": "Manutenção, reparação e instalação de bombas de calor e caldeiras.",
+     "servicos": ["bombas-de-calor", "caldeiras"],
      "title": "Aquecimento e Águas Quentes: Bombas de Calor e Caldeiras | AMPLA",
-     "description": "Bombas de calor, caldeiras, esquentadores e aquecimento central: instalação, manutenção e reparação em Lisboa, Margem Sul, Santa Maria da Feira e Algarve.",
+     "description": "Bombas de calor, caldeiras e aquecimento central: instalação, manutenção e reparação em Lisboa, Margem Sul, Santa Maria da Feira e Algarve.",
      "h1": "Aquecimento e águas quentes sem falhas",
-     "lead": "Instalamos, reparamos e mantemos bombas de calor, caldeiras e esquentadores para casas, empresas e alojamentos.",
+     "lead": "Instalamos, reparamos e mantemos bombas de calor e caldeiras para casas, empresas e alojamentos.",
      "intro_t": "Água quente e conforto no inverno",
      "intro": ["A solução certa depende do consumo de água quente, do espaço disponível e do que já está instalado. Avaliamos estes pontos antes de recomendar um equipamento.",
                "Também prestamos assistência a equipamentos existentes: diagnóstico da avaria, reparação e revisão para manter a segurança e o rendimento."],
-     "guia": [("Fiquei sem água quente", "caldeiras-e-esquentadores"),
-              ("O esquentador não acende ou apaga-se", "caldeiras-e-esquentadores"),
-              ("Os radiadores não aquecem por igual", "caldeiras-e-esquentadores"),
+     "guia": [("Fiquei sem água quente", "caldeiras"),
+              ("A caldeira não acende ou desliga-se sozinha", "caldeiras"),
+              ("Os radiadores não aquecem por igual", "caldeiras"),
               ("Quero gastar menos energia a aquecer água", "bombas-de-calor"),
               ("A bomba de calor mostra um erro ou faz ruído", "bombas-de-calor")],
-     "faq": [("Bomba de calor ou esquentador?", "A bomba de calor consome menos energia, mas precisa de espaço para o depósito. O esquentador é compacto e tem um custo inicial mais baixo. Ajudamos a comparar para o seu caso."),
-             ("Quando devo fazer a revisão?", "Uma vez por ano, de preferência antes do inverno, tanto em caldeiras e esquentadores como em bombas de calor."),
+     "faq": [("Bomba de calor ou caldeira?", "A bomba de calor consome menos energia, mas precisa de espaço para a unidade exterior e o depósito. A caldeira adapta-se bem a instalações de aquecimento central já existentes. Ajudamos a comparar para o seu caso."),
+             ("Quando devo fazer a revisão?", "Uma vez por ano, de preferência antes do inverno, tanto em caldeiras como em bombas de calor."),
              ("A bomba de calor também aquece a casa?", "Sim, os modelos ar-água podem alimentar radiadores, piso radiante ou ventiloconvetores, além da água quente.")]},
     {"id": "solar", "url": "/paineis-solares/", "nome": "Energia solar", "menu": "Energia solar", "icone": "sun",
      "img": "1624397640148-949b1732bb0a", "alt": "Técnico a colocar um painel solar num telhado",
      "desc": "Manutenção, reparação e instalação de painéis solares e termossifões.",
      "servicos": ["paineis-solares"]},
 ]
-ORDEM = ["reparacao-ar-condicionado", "instalacao-ar-condicionado", "bombas-de-calor", "vrv-vrf", "paineis-solares", "caldeiras-e-esquentadores"]
+ORDEM = ["reparacao-ar-condicionado", "instalacao-ar-condicionado", "bombas-de-calor", "vrv-vrf", "paineis-solares", "caldeiras"]
 SERVICOS.sort(key=lambda s: ORDEM.index(s["slug"]))
 POR_SLUG = {s["slug"]: s for s in SERVICOS}
 AREA_DE = {sl: a for a in AREAS for sl in a["servicos"]}
@@ -403,19 +403,16 @@ def rodape():
     def coluna(a):
         outros = "".join(f'<li><a href="/{sl}/">{POR_SLUG[sl]["nome"]}</a></li>' for sl in a["servicos"])
         return f'<h3><a href="{a["url"]}">{a["nome"]}</a></h3><ul>{outros}</ul>'
-    moradas = "".join(f'<li><b style="color:#fff">{m["local"]}</b><br>{m["rua"]}, {m["cp"]} {m["cidade"]}</li>' for m in EMPRESA["moradas"])
+    moradas = "".join(f'<li><b>{m["local"]}</b>{m["rua"]}, {m["cp"]} {m["cidade"]}</li>' for m in EMPRESA["moradas"])
     return f"""<footer class="site-footer"><div class="wrap">
   <div class="foot">
-    <div class="foot-about">
-      <a href="/" class="foot-marca"><img src="/assets/ampla-logo.svg" alt="AMPLA, Climatização e Tecnologia" width="150" height="150"></a>
-      <p>Instalamos, reparamos e cuidamos de ar condicionado, aquecimento e energia solar.</p>
-      <a class="btn btn-blue" href="{wa('Olá AMPLA, pretendo informações sobre climatização.')}" target="_blank" rel="noopener">{ic('wa')}Falar no WhatsApp</a>
-    </div>
     <div>{coluna(AREAS[0])}</div>
-    <div>{coluna(AREAS[1])}<div class="foot-2">{coluna(AREAS[2])}</div></div>
-    <div><h3>Contactos</h3><ul>
-      <li><a href="tel:{EMPRESA['tel_link']}">{EMPRESA['telefone']}</a><br><small>Chamada para rede móvel nacional</small></li>
-      <li><a href="mailto:{EMPRESA['email']}">{EMPRESA['email']}</a></li>{moradas}</ul></div>
+    <div>{coluna(AREAS[1])}</div>
+    <div>{coluna(AREAS[2])}</div>
+    <div class="foot-contactos"><h3>Contactos</h3><ul>
+      <li><a href="tel:{EMPRESA['tel_link']}">{EMPRESA['telefone']}</a> <small>(rede móvel nacional)</small></li>
+      <li><a href="mailto:{EMPRESA['email']}">{EMPRESA['email']}</a></li></ul></div>
+    <div class="foot-moradas"><h3>Moradas</h3><ul>{moradas}</ul></div>
   </div>
   <div class="foot-bottom"><span>© <span id="ano">{date.today().year}</span> {EMPRESA['nome_completo']}. Todos os direitos reservados.</span><span class="foot-links"><a href="/sobre/">Sobre</a><a href="/contactos/">Contactos</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações</a></span></div>
 </div></footer>
@@ -455,7 +452,7 @@ def pagina(caminho, title, description, corpo, atual, schemas=(), imagem=None, t
 <link rel="stylesheet" href="/assets/site.css?v={VERSAO}">
 {ld}
 </head>
-<body>
+<body{' class="inicio"' if atual == "inicio" else ""}>
 {ICONES}
 {cabecalho(atual)}
 <main id="conteudo">
@@ -577,7 +574,7 @@ def grelha_areas():
 
 def faixa_palavras():
     palavras = ["Reparação de ar condicionado", "Instalação de ar condicionado", "Bombas de calor", "VRV / VRF",
-                "Painéis solares", "Caldeiras", "Esquentadores", "Águas quentes", "Manutenção preventiva"]
+                "Painéis solares", "Caldeiras", "Águas quentes", "Manutenção preventiva"]
     linha = "".join(f"<span>{p}</span>" for p in palavras)
     return f'<div class="marquee" aria-hidden="true"><div class="marquee-in">{linha}{linha}</div></div>'
 
@@ -748,7 +745,7 @@ def gerar_sobre():
   <div class="split-media reveal"><img loading="lazy" src="{foto('1792799888905-8696bd32a11a', 1000)}" alt="Técnico a reparar uma unidade exterior de ar condicionado" width="1000" height="800">
     <div class="badge"><b>{EMPRESA['fundacao']}</b><span>Fundação da AMPLA</span></div></div>
   <div class="reveal"><h2 class="h2">Gostamos de deixar as coisas a funcionar.</h2>
-    <p class="lead-sm">A Ampla nasceu em {EMPRESA['fundacao']}. Hoje instalamos e reparamos ar condicionado, bombas de calor, sistemas VRV/VRF, painéis solares, caldeiras e esquentadores.</p>
+    <p class="lead-sm">A Ampla nasceu em {EMPRESA['fundacao']}. Hoje instalamos e reparamos ar condicionado, bombas de calor, sistemas VRV/VRF, painéis solares e caldeiras.</p>
     <p class="lead-sm" style="margin-top:14px">Tanto vamos a um apartamento com uma só unidade como a um edifício com dezenas. Em todos começamos da mesma forma: ouvir, medir e só depois propor.</p>
   </div>
 </div></section>
