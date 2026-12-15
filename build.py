@@ -8,6 +8,7 @@ import json
 from datetime import date
 from html import escape
 from pathlib import Path
+from urllib.request import urlopen
 
 RAIZ = Path(__file__).parent
 DOMINIO = "https://reparacaoclimatizacao.pt"
@@ -33,8 +34,18 @@ EMPRESA = {
 }
 
 
+# Endereço onde o site está publicado agora (para as imagens de partilha). Mudar para DOMINIO ao ligar o domínio.
+PUBLICADO = "https://ampla-lilac.vercel.app"
+
+
 def foto(pid, w=1200, q=70):
-    return f"https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&w={w}&q={q}"
+    """Devolve a fotografia guardada em assets/fotos; se ainda não existir, descarrega-a uma vez."""
+    destino = Path(__file__).parent / "assets" / "fotos" / f"{pid}-{w}.webp"
+    if not destino.exists():
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        with urlopen(f"https://images.unsplash.com/photo-{pid}?fm=webp&fit=crop&w={w}&q={q}", timeout=60) as r:
+            destino.write_bytes(r.read())
+    return f"/assets/fotos/{destino.name}"
 
 
 def wa(msg):
@@ -333,7 +344,7 @@ def schema_empresa():
         "slogan": EMPRESA["slogan"],
         "url": f"{DOMINIO}/",
         "logo": f"{DOMINIO}/assets/ampla-logo.svg",
-        "image": foto(SERVICOS[0]["hero"]),
+        "image": PUBLICADO + foto(SERVICOS[0]["hero"]),
         "telephone": EMPRESA["telefone"],
         "email": EMPRESA["email"],
         "foundingDate": EMPRESA["fundacao"],
@@ -405,7 +416,7 @@ def rodape():
       <li><a href="tel:{EMPRESA['tel_link']}">{EMPRESA['telefone']}</a><br><small>Chamada para rede móvel nacional</small></li>
       <li><a href="mailto:{EMPRESA['email']}">{EMPRESA['email']}</a></li>{moradas}</ul></div>
   </div>
-  <div class="foot-bottom"><span>© <span id="ano">{date.today().year}</span> {EMPRESA['nome_completo']}. Todos os direitos reservados.</span><span class="foot-links"><a href="/sobre/">Sobre</a><a href="/contactos/">Contactos</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações</a><span>Fotografias: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span></span></div>
+  <div class="foot-bottom"><span>© <span id="ano">{date.today().year}</span> {EMPRESA['nome_completo']}. Todos os direitos reservados.</span><span class="foot-links"><a href="/sobre/">Sobre</a><a href="/contactos/">Contactos</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações</a></span></div>
 </div></footer>
 <a class="float-wa" href="{wa('Olá AMPLA, preciso de assistência técnica.')}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">{ic('wa')}</a>
 <nav class="mbar" aria-label="Contacto rápido"><a href="tel:{EMPRESA['tel_link']}">{ic('phone')}Ligar</a><a href="{wa('Olá AMPLA, preciso de assistência técnica.')}" target="_blank" rel="noopener">{ic('wa')}WhatsApp</a></nav>"""
@@ -432,10 +443,9 @@ def pagina(caminho, title, description, corpo, atual, schemas=(), imagem=None, t
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{imagem}">
+<meta property="og:image" content="{PUBLICADO}{imagem}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
@@ -810,7 +820,7 @@ def gerar_privacidade():
         ("Durante quanto tempo guardamos os dados",
          ["Guardamos os dados enquanto forem necessários para responder ao pedido e prestar o serviço. Os dados de faturação são guardados pelo prazo exigido pela lei fiscal. Os pedidos que não deem origem a serviço são apagados quando deixarem de ser necessários."]),
         ("Serviços de terceiros usados no site",
-         ["Para mostrar o site usamos serviços externos que podem receber o seu endereço IP: tipos de letra do Google Fonts, fotografias alojadas no Unsplash e mapas do Google Maps na página de contactos. O site não usa cookies próprios nem ferramentas de publicidade. O Google Maps pode usar cookies próprios quando o mapa é carregado."]),
+         ["Para mostrar o site usamos serviços externos que podem receber o seu endereço IP: tipos de letra do Google Fonts e mapas do Google Maps na página de contactos. O site não usa cookies próprios nem ferramentas de publicidade. O Google Maps pode usar cookies próprios quando o mapa é carregado."]),
         ("Os seus direitos",
          [f"Pode, a qualquer momento, pedir acesso, retificação, apagamento ou limitação dos seus dados, opor-se ao tratamento e pedir a portabilidade, enviando um email para {EMPRESA['email']}. Tem também o direito de apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD), em www.cnpd.pt."]),
         ("Segurança",
