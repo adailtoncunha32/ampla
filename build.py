@@ -85,6 +85,9 @@ def ic(nome, extra=""):
 
 
 # ----------------------------------------------------------------- serviços
+# A mesma lista em todas as páginas de equipamento, a pedido da empresa.
+FAZEMOS = ["Manutenção preventiva e corretiva", "Diagnóstico de avarias e reparação do equipamento",
+           "Troca de peças e sobressalentes", "Orçamentação e instalação de novos equipamentos"]
 SERVICOS = [
     {
         "slug": "reparacao-ar-condicionado", "nome": "Reparação de ar condicionado", "icone": "snow", "tag": "Climatização",
@@ -93,10 +96,9 @@ SERVICOS = [
         "h1": "Reparação e manutenção de ar condicionado",
         "lead": "Assistência técnica para ar condicionado que não arrefece, não aquece, pinga, faz ruído, cheira mal ou gasta mais energia. Diagnóstico profissional antes de qualquer reparação.",
         "hero": "1792799888905-8696bd32a11a", "card": "1681042803902-f79c240d8f03",
-        "resumo": "Diagnóstico de avarias, limpeza e manutenção preventiva, em casas e empresas.",
-        "fazemos": ["Diagnóstico e reparação de avarias", "Split, multi-split, condutas, teto e chão",
-                    "Limpeza e desinfeção de filtros, baterias e grelhas", "Deteção e reparação de fugas de gás",
-                    "Manutenção preventiva para casas e empresas", "Aconselhamento: reparar ou substituir"],
+        "resumo": "Manutenção, reparação, troca de peças e instalação de ar condicionado em casas e empresas.",
+        "fazemos": FAZEMOS,
+        "equipamentos": "Split, multi-split, condutas, cassete, teto e chão.",
         "seccoes": [
             ("Reparação de ar condicionado com diagnóstico profissional",
              ["O ar condicionado deixou de ser um equipamento de luxo: está em casas, lojas, escritórios e alojamentos. Mesmo assim, muitos utilizadores não sabem que cuidados prolongam a vida útil do equipamento e evitam avarias repetidas.",
@@ -133,10 +135,9 @@ SERVICOS = [
         "h1": "Bombas de calor: instalação, manutenção e assistência",
         "lead": "Águas quentes e aquecimento com muito menos consumo. Instalamos, mantemos e reparamos bombas de calor em habitações, empresas e alojamentos.",
         "hero": "1776860155275-eee24bfb1dee", "card": "1776860150305-108ed577d7d4",
-        "resumo": "Bombas de calor para águas quentes, aquecimento central e piso radiante. Instalação e apoio técnico.",
-        "fazemos": ["Bombas de calor para águas quentes sanitárias (AQS)", "Aquecimento central e piso radiante",
-                    "Diagnóstico de avarias e códigos de erro", "Verificação elétrica, hidráulica e frigorífica",
-                    "Manutenção preventiva e corretiva", "Aconselhamento na escolha do equipamento"],
+        "resumo": "Manutenção, reparação, troca de peças e instalação de bombas de calor para águas quentes e aquecimento.",
+        "fazemos": FAZEMOS,
+        "equipamentos": "Bombas de calor para águas quentes sanitárias (AQS), aquecimento central e piso radiante.",
         "seccoes": [
             ("Uma solução eficiente para aquecer água e espaços",
              ["A bomba de calor retira energia do ar exterior para aquecer água e ambientes. Por cada unidade de eletricidade, entrega várias de calor, o que a torna uma das soluções mais económicas para AQS e aquecimento.",
@@ -165,9 +166,9 @@ SERVICOS = [
         "h1": "Sistemas VRV e VRF para empresas e edifícios",
         "lead": "Climatização centralizada de grande capacidade para escritórios, hotéis, lojas e condomínios. Instalação, manutenção e assistência técnica.",
         "hero": "1681042803902-f79c240d8f03", "card": "1705444509014-fed54b6191bf",
-        "resumo": "Climatização centralizada para escritórios, hotéis e lojas. Instalação, manutenção e diagnóstico.",
-        "fazemos": ["Instalação de sistemas VRV e VRF", "Manutenção preventiva programada", "Diagnóstico e reparação de avarias",
-                    "Unidades interiores de conduta, cassete e parede", "Comissionamento e arranque", "Contratos de manutenção para empresas"],
+        "resumo": "Manutenção, reparação, troca de peças e instalação de sistemas VRV e VRF em escritórios, hotéis e lojas.",
+        "fazemos": FAZEMOS,
+        "equipamentos": "Sistemas VRV e VRF, com unidades interiores de conduta, cassete e parede.",
         "seccoes": [
             ("Climatização eficiente para espaços grandes",
              ["Os sistemas VRV e VRF ligam várias unidades interiores a uma só unidade exterior e ajustam o caudal de refrigerante a cada divisão. O resultado é conforto individual por zona e consumos mais baixos do que vários equipamentos independentes."]),
@@ -193,9 +194,9 @@ SERVICOS = [
         "h1": "Painéis solares para águas quentes e poupança de energia",
         "lead": "Aproveite o sol de Portugal para aquecer a água da sua casa ou negócio. Instalação, manutenção e reparação de sistemas solares.",
         "hero": "1624397640148-949b1732bb0a", "card": "1655300256335-beef51a914fe",
-        "resumo": "Painéis solares térmicos e termossifões para águas quentes. Instalação, manutenção e reparação.",
-        "fazemos": ["Painéis solares térmicos", "Termossifões", "Sistemas solares para águas quentes (AQS)",
-                    "Manutenção e limpeza de coletores", "Reparação de fugas e substituição de componentes", "Integração com bomba de calor ou caldeira"],
+        "resumo": "Manutenção, reparação, troca de peças e instalação de painéis solares térmicos e termossifões.",
+        "fazemos": FAZEMOS,
+        "equipamentos": "Painéis solares térmicos, termossifões e sistemas solares para águas quentes (AQS).",
         "seccoes": [
             ("Água quente com energia gratuita",
              ["Portugal tem dos níveis de radiação solar mais altos da Europa. Um sistema solar térmico bem dimensionado assegura grande parte da água quente de uma casa durante o ano e reduz o uso de gás ou eletricidade."]),
@@ -221,9 +222,9 @@ SERVICOS = [
         "h1": "Caldeiras, esquentadores e aquecimento de águas",
         "lead": "Água quente sem falhas e aquecimento central em bom estado. Instalamos, revemos e reparamos caldeiras e esquentadores.",
         "hero": "1759148414485-5f624fe9d1ea", "card": "1594233078955-e1f73a02ebb2",
-        "resumo": "Instalação, revisão e reparação de caldeiras, esquentadores e aquecimento central.",
-        "fazemos": ["Instalação e substituição de esquentadores", "Caldeiras elétricas e a gasóleo", "Aquecimento central e radiadores",
-                    "Revisão anual e limpeza", "Reparação de avarias", "Termoacumuladores e depósitos de AQS"],
+        "resumo": "Manutenção, reparação, troca de peças e instalação de caldeiras, esquentadores e aquecimento central.",
+        "fazemos": FAZEMOS,
+        "equipamentos": "Caldeiras elétricas e a gasóleo, esquentadores, aquecimento central, radiadores e termoacumuladores.",
         "seccoes": [
             ("Água quente quando precisa",
              ["Um esquentador ou uma caldeira que falha deixa a casa sem água quente. Diagnosticamos a avaria, substituímos as peças necessárias ou indicamos o equipamento mais adequado quando a reparação não compensa."]),
@@ -249,10 +250,9 @@ SERVICOS = [
         "h1": "Instalação de ar condicionado com orçamento sem compromisso",
         "lead": "Escolhemos o equipamento certo para cada divisão, instalamos com acabamento cuidado e deixamos tudo testado. Para casas, lojas, escritórios e alojamentos.",
         "hero": "1761330440311-16e160cad236", "card": "1761330439671-a7f20c285c5e",
-        "resumo": "Venda e instalação de split, multi-split, condutas e cassete, com dimensionamento e acabamento cuidado.",
-        "fazemos": ["Aconselhamento e dimensionamento da potência", "Ar condicionado split e multi-split",
-                    "Sistemas de condutas, cassete, teto e chão", "Venda de equipamento ou instalação de equipamento do cliente",
-                    "Substituição de equipamentos antigos", "Teste, arranque e explicação de utilização"],
+        "resumo": "Orçamentação e instalação de ar condicionado novo, com manutenção, reparação e troca de peças.",
+        "fazemos": FAZEMOS,
+        "equipamentos": "Split, multi-split, condutas, cassete, teto e chão.",
         "seccoes": [
             ("O equipamento certo para cada espaço",
              ["Um ar condicionado subdimensionado trabalha sempre no limite e gasta mais; um sobredimensionado liga e desliga constantemente e não dá conforto. Antes de propor, avaliamos a área, a exposição solar, o isolamento e o uso de cada divisão.",
@@ -282,7 +282,7 @@ SERVICOS = [
 AREAS = [
     {"id": "climatizacao", "url": "/climatizacao/", "nome": "Climatização", "menu": "Climatização", "icone": "snow",
      "img": "1705579605238-24a90c8799c5", "alt": "Técnico junto a unidades de climatização na cobertura de um edifício",
-     "desc": "Reparação e instalação de ar condicionado e sistemas VRV/VRF, da sala de casa ao edifício de escritórios.",
+     "desc": "Manutenção, reparação e instalação de ar condicionado e sistemas VRV/VRF.",
      "servicos": ["reparacao-ar-condicionado", "instalacao-ar-condicionado", "vrv-vrf"],
      "title": "Climatização em Lisboa: Ar Condicionado e VRV/VRF | AMPLA",
      "description": "Climatização para casas e empresas: reparação, manutenção e instalação de ar condicionado e sistemas VRV/VRF em Lisboa, Margem Sul, Santa Maria da Feira e Algarve.",
@@ -301,7 +301,7 @@ AREAS = [
              ("Fazem manutenção para empresas?", "Sim. Combinamos um plano de visitas de acordo com o número e o tipo de equipamentos.")]},
     {"id": "aquecimento", "url": "/aquecimento-aguas-quentes/", "nome": "Aquecimento e águas quentes", "menu": "Aquecimento", "icone": "flame",
      "img": "1776860150305-108ed577d7d4", "alt": "Bomba de calor instalada no jardim de uma moradia",
-     "desc": "Bombas de calor, caldeiras e esquentadores para ter água quente e a casa aquecida no inverno.",
+     "desc": "Manutenção, reparação e instalação de bombas de calor, caldeiras e esquentadores.",
      "servicos": ["bombas-de-calor", "caldeiras-e-esquentadores"],
      "title": "Aquecimento e Águas Quentes: Bombas de Calor e Caldeiras | AMPLA",
      "description": "Bombas de calor, caldeiras, esquentadores e aquecimento central: instalação, manutenção e reparação em Lisboa, Margem Sul, Santa Maria da Feira e Algarve.",
@@ -320,7 +320,7 @@ AREAS = [
              ("A bomba de calor também aquece a casa?", "Sim, os modelos ar-água podem alimentar radiadores, piso radiante ou ventiloconvetores, além da água quente.")]},
     {"id": "solar", "url": "/paineis-solares/", "nome": "Energia solar", "menu": "Energia solar", "icone": "sun",
      "img": "1624397640148-949b1732bb0a", "alt": "Técnico a colocar um painel solar num telhado",
-     "desc": "Painéis solares e termossifões para aquecer a água com a energia do sol.",
+     "desc": "Manutenção, reparação e instalação de painéis solares e termossifões.",
      "servicos": ["paineis-solares"]},
 ]
 ORDEM = ["reparacao-ar-condicionado", "instalacao-ar-condicionado", "bombas-de-calor", "vrv-vrf", "paineis-solares", "caldeiras-e-esquentadores"]
@@ -708,6 +708,7 @@ def gerar_servico(s):
 <section class="section"><div class="wrap content-grid">
   <article class="prose reveal">
     <h2>O que fazemos</h2><ul>{fazemos}</ul>
+    <p><b>Equipamentos:</b> {s['equipamentos']}</p>
     {''.join(seccoes)}
   </article>
   {aside(s['slug'])}
