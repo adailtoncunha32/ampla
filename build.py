@@ -385,8 +385,9 @@ def cabecalho(atual):
         return (f'<li class="has-sub">{ligacao}<button type="button" aria-expanded="false" aria-label="Ver serviços de {a["nome"].lower()}">'
                 f'{ic("chev", chr(32) + "class=" + chr(34) + "chev" + chr(34))}</button><div class="sub">{sub}</div></li>')
     return f"""<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
-<header class="site-header"><div class="wrap nav">
-  <a href="/" class="logo" aria-label="Ampla, página inicial"><img class="logo-mark" src="/assets/ampla-simbolo-cor.svg" alt="" width="36" height="50"><span><b>Ampla</b><small>Climatização e Tecnologia</small></span></a>
+<header class="site-header">
+<a href="/" class="marca" aria-label="Ampla, página inicial"><img src="/assets/ampla-logo.svg" alt="AMPLA, Climatização e Tecnologia" width="132" height="132"></a>
+<div class="wrap nav">
   <ul class="menu" id="menu">
     {item('Início', '/', 'inicio', ' class="so-movel"')}
     {''.join(item_area(a) for a in AREAS)}
@@ -406,7 +407,7 @@ def rodape():
     return f"""<footer class="site-footer"><div class="wrap">
   <div class="foot">
     <div class="foot-about">
-      <a href="/" class="logo"><img class="logo-mark" src="/assets/ampla-simbolo.svg" alt="" width="36" height="50"><span><b>Ampla</b><small>Climatização e Tecnologia</small></span></a>
+      <a href="/" class="foot-marca"><img src="/assets/ampla-logo.svg" alt="AMPLA, Climatização e Tecnologia" width="150" height="150"></a>
       <p>Instalamos, reparamos e cuidamos de ar condicionado, aquecimento e energia solar.</p>
       <a class="btn btn-blue" href="{wa('Olá AMPLA, pretendo informações sobre climatização.')}" target="_blank" rel="noopener">{ic('wa')}Falar no WhatsApp</a>
     </div>
@@ -448,7 +449,7 @@ def pagina(caminho, title, description, corpo, atual, schemas=(), imagem=None, t
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 {pre}
 <script>document.documentElement.className="js"</script>
 <link rel="stylesheet" href="/assets/site.css?v={VERSAO}">

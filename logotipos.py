@@ -160,12 +160,25 @@ def palavra():
 
 
 def emblema():
-    cima = arco(TAG, "Montserrat-600", 18, 84, 110, 110, .06, cor="#FFFFFF")
-    baixo = arco("Desde 2016", "Montserrat-600", 16, 96, 110, 110, .06, baixo=True, cor="#FFFFFF")
-    nome, _ = texto("Ampla", "Montserrat-800", 110, 152, tam=28, cor="#FFFFFF", meio=True)
+    """Logótipo escolhido: símbolo, AMPLA, linha de luz e descritivo à volta; os dois círculos em azul."""
+    cima = arco(TAG, "Montserrat-600", 19.5, 83, 110, 110, .09, cor="#FFFFFF")
+    nome, _ = texto("AMPLA", "Montserrat-800", 110, 149, tam=25, esp=.03, cor="#FFFFFF", meio=True)
+    luz = ('<linearGradient id="ez"><stop stop-color="#4C97FF" stop-opacity="0"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#4C97FF" stop-opacity="0"/></linearGradient>'
+           '<radialGradient id="eb"><stop stop-color="#8FD0FF" stop-opacity=".95"/><stop offset="1" stop-color="#4C97FF" stop-opacity="0"/></radialGradient>'
+           '<ellipse cx="110" cy="158.500" rx="26" ry="3.600" fill="url(#eb)"/><path fill="url(#ez)" d="M62 158.500L110 157.400L158 158.500L110 159.600Z"/>')
     s = chama("e", "plana").replace("{B}", "{L}")
-    return ('<circle cx="110" cy="110" r="107" fill="{N}"/><circle cx="110" cy="110" r="107" fill="none" stroke="{L}" stroke-width="3"/><circle cx="110" cy="110" r="72" fill="none" stroke="#FFFFFF" stroke-width="1.600"/>'
-            + cima + baixo + f'<g transform="translate(67 43) scale(.86)">{s}</g>' + nome), (1, 1, 218, 218)
+    return (DISCO + cima + f'<g transform="translate(69 45) scale(.82)">{s}</g>' + nome + luz), (1, 1, 218, 218)
+
+
+DISCO = ('<circle cx="110" cy="110" r="107" fill="{N}"/><circle cx="110" cy="110" r="107" fill="none" stroke="{L}" stroke-width="3"/>'
+         '<circle cx="110" cy="110" r="72" fill="none" stroke="{L}" stroke-width="2"/>')
+
+
+def selo_pequeno(uid, estilo):
+    """Versão para tamanhos pequenos (cabeçalho e ícone do separador): só o círculo e o símbolo."""
+    s = chama(uid, estilo).replace("{B}", "{L}")
+    return ('<circle cx="50" cy="50" r="47" fill="{N}" stroke="{L}" stroke-width="4"/>'
+            f'<g transform="translate(16.500 13) scale(.7)">{s}</g>'), (1, 1, 98, 98)
 
 
 def emblema_gelo():
@@ -186,7 +199,7 @@ LOGOS = [
     ("Símbolo simplificado", "Menos traços na chama e no gelo. Lê-se melhor em tamanho pequeno e em bordados.", lado(s_simples, "Outfit-600", "Outfit-500", tam=96, y=62, ytag=105, xt=100), s_simples),
     ("Gota única", "Chama, folha e gelo dentro de uma só gota. A evolução mais moderna da vossa ideia.", lado(s_unica, "Manrope-800", "Manrope-600", tam=86, xt=106), s_unica),
     ("Letra A", "Chama, folha e gota formam a letra A de Ampla.", lado(s_letra, "Sora-700", "Sora-500", tam=80, y=60, xt=116), s_letra),
-    ("Emblema", "O vosso símbolo num selo com o ano de fundação. Para fardas, carrinhas e autocolantes.", emblema(), None),
+    ("Emblema", "O logótipo escolhido: o vosso símbolo, AMPLA e a linha de luz, com o descritivo à volta.", emblema(), None),
     ("Sopro", "Outra direção: a letra A com uma corrente de ar a atravessá-la.", lado(s_sopro, "Manrope-800", "Manrope-600", xt=122), s_sopro),
     ("Quente e frio", "Outra direção: azul e laranja em equilíbrio, para frio e aquecimento.", lado(s_duo, "Outfit-600", "Outfit-500", tam=96, y=62, ytag=105), s_duo),
     ("Só letras", "Outra direção: letras largas desenhadas de raiz, sem símbolo.", palavra(), _aicone),
@@ -237,7 +250,6 @@ header{{display:flex;gap:18px;padding:24px 28px 0}}header b{{font-size:2.2rem;co
 print("10 logótipos em", SAIDA)
 
 RAIZ = Path(__file__).parent / "assets"
-(RAIZ / "ampla-simbolo.svg").write_text(svg(s_dela, (14, 0, 72, 100), "escuro", 0), encoding="utf-8")
-(RAIZ / "ampla-simbolo-cor.svg").write_text(svg(s_dela, (14, 0, 72, 100), "claro", 0), encoding="utf-8")
-(RAIZ / "ampla-logo.svg").write_text(svg(*dela(), "claro"), encoding="utf-8")
-(RAIZ / "favicon.svg").write_text(svg(s_simples, (0, 0, 100, 100), "claro", 2), encoding="utf-8")
+(RAIZ / "ampla-logo.svg").write_text(svg(*emblema(), "claro", 1), encoding="utf-8")
+(RAIZ / "ampla-selo.svg").write_text(svg(*selo_pequeno("s", "plana"), "claro", 0), encoding="utf-8")
+(RAIZ / "favicon.svg").write_text(svg(*selo_pequeno("f", "simples"), "claro", 0), encoding="utf-8")

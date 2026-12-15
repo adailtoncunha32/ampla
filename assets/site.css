@@ -522,3 +522,19 @@ h1{line-height:1.04}
   .pedido{grid-template-columns:1fr}
   .abre .btn{width:100%}
 }
+
+/* ===== logo ao centro: a marca sobe com a página, a linha do menu fica presa no topo ===== */
+.site-header{top:-152px}
+.marca{display:block;width:132px;margin:0 auto;padding:14px 0 6px}
+.marca img{width:132px;height:132px}
+.nav{height:60px;justify-content:center;gap:12px}
+.nav-cta{gap:6px}
+.nav-cta .btn{padding:10px 18px}
+.foot-marca{display:inline-block}
+.abre{min-height:min(620px,calc(100vh - 290px))}
+@media (max-width:1080px){
+  .nav{justify-content:space-between;height:56px}
+  .nav-tel{display:block;padding-left:0}
+  .nav-cta{width:100%;justify-content:space-between}
+}
+@media (max-width:860px){.abre{min-height:0}}
