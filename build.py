@@ -332,7 +332,7 @@ def schema_empresa():
         "alternateName": EMPRESA["nome_completo"],
         "slogan": EMPRESA["slogan"],
         "url": f"{DOMINIO}/",
-        "logo": f"{DOMINIO}/assets/favicon.svg",
+        "logo": f"{DOMINIO}/assets/ampla-logo.svg",
         "image": foto(SERVICOS[0]["hero"]),
         "telephone": EMPRESA["telefone"],
         "email": EMPRESA["email"],
@@ -379,14 +379,14 @@ def cabecalho(atual):
   <span class="tb-hide">{ic('pin')}Lisboa · Santa Maria da Feira · Algarve</span>
 </div></div>
 <header class="site-header"><div class="wrap nav">
-  <a href="/" class="logo" aria-label="AMPLA, página inicial"><span class="logo-mark">{ic('logo')}</span><span><b>AMPLA</b><small>Climatização e Tecnologia</small></span></a>
+  <a href="/" class="logo" aria-label="AMPLA, página inicial"><img class="logo-mark" src="/assets/ampla-simbolo.svg" alt="" width="36" height="50"><span><b>Ampla</b><small>Climatização e Tecnologia</small></span></a>
   <ul class="menu" id="menu">
     {item('Início', '/', 'inicio', ' class="so-movel"')}
     {''.join(item_area(a) for a in AREAS)}
     {item('Sobre', '/sobre/', 'sobre')}
     {item('Contactos', '/contactos/', 'contactos')}
   </ul>
-  <div class="nav-cta"><a class="btn btn-green" href="/contactos/">Pedir orçamento</a>
+  <div class="nav-cta"><a class="btn btn-blue" href="/contactos/">Pedir orçamento</a>
   <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">{ic('menu')}</button></div>
 </div></header>"""
 
@@ -399,9 +399,9 @@ def rodape():
     return f"""<footer class="site-footer"><div class="wrap">
   <div class="foot">
     <div class="foot-about">
-      <a href="/" class="logo"><span class="logo-mark">{ic('logo')}</span><span><b>AMPLA</b><small>Climatização e Tecnologia</small></span></a>
+      <a href="/" class="logo"><img class="logo-mark" src="/assets/ampla-simbolo.svg" alt="" width="36" height="50"><span><b>Ampla</b><small>Climatização e Tecnologia</small></span></a>
       <p>{EMPRESA['slogan']}. Venda, instalação, mão de obra e assistência técnica desde {EMPRESA['fundacao']}.</p>
-      <a class="btn btn-green" href="{wa('Olá AMPLA, pretendo informações sobre climatização.')}" target="_blank" rel="noopener">{ic('wa')}Falar no WhatsApp</a>
+      <a class="btn btn-blue" href="{wa('Olá AMPLA, pretendo informações sobre climatização.')}" target="_blank" rel="noopener">{ic('wa')}Falar no WhatsApp</a>
     </div>
     <div>{coluna(AREAS[0])}</div>
     <div>{coluna(AREAS[1])}<div class="foot-2">{coluna(AREAS[2])}</div></div>
@@ -442,7 +442,7 @@ def pagina(caminho, title, description, corpo, atual, schemas=(), imagem=None, t
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Montserrat:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 {pre}
 <script>document.documentElement.className="js"</script>
 <link rel="stylesheet" href="/assets/site.css?v={VERSAO}">
@@ -490,7 +490,7 @@ def bloco_zonas(h="Onde trabalhamos"):
 def bloco_cta(titulo="Precisa de ajuda técnica?", texto="Diga-nos a zona, o equipamento e o problema. Respondemos com o próximo passo."):
     return f"""<section class="section tight"><div class="wrap"><div class="cta reveal">
   <div><h2>{titulo}</h2><p>{texto}</p></div>
-  <div class="btns"><a class="btn btn-green" href="{wa('Olá AMPLA, preciso de assistência técnica.')}" target="_blank" rel="noopener">{ic('wa')}WhatsApp</a>
+  <div class="btns"><a class="btn btn-blue" href="{wa('Olá AMPLA, preciso de assistência técnica.')}" target="_blank" rel="noopener">{ic('wa')}WhatsApp</a>
   <a class="btn btn-line" href="tel:{EMPRESA['tel_link']}">{ic('phone')}{EMPRESA['telefone']}</a></div>
 </div></div></section>"""
 
@@ -524,7 +524,7 @@ def formulario(servico_pre=None, compacto=False):
     <label><input type="radio" name="pedido" value="Orçamento"><span>Orçamento</span></label>
   </div></div>
   <div class="field"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="mensagem" placeholder="Ex.: ar condicionado Daikin na sala não arrefece e pinga água."></textarea></div>
-  <div class="btns"><button type="submit" class="btn btn-green" data-via="wa">{ic('wa')}Enviar por WhatsApp</button>
+  <div class="btns"><button type="submit" class="btn btn-blue" data-via="wa">{ic('wa')}Enviar por WhatsApp</button>
   <button type="submit" class="btn btn-black" data-via="mail">{ic('mail')}Enviar por email</button></div>
   <p class="err" role="alert">Indique o seu nome e telefone para podermos responder.</p>
   <p class="note">Os seus dados servem apenas para responder a este pedido. Saiba mais na <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
@@ -534,7 +534,7 @@ def formulario(servico_pre=None, compacto=False):
 def hero_interior(h1, lead, img, migalhas, eyebrow, ctas=True):
     crumbs = "".join(f'<li><a href="{u}">{n}</a></li>' if i < len(migalhas) - 1 else f'<li aria-current="page">{n}</li>'
                      for i, (n, u) in enumerate(migalhas))
-    botoes = f"""<div class="btns"><a class="btn btn-green" href="{wa('Olá AMPLA, preciso de assistência: ' + h1)}" target="_blank" rel="noopener">{ic('wa')}Pedir assistência</a>
+    botoes = f"""<div class="btns"><a class="btn btn-blue" href="{wa('Olá AMPLA, preciso de assistência: ' + h1)}" target="_blank" rel="noopener">{ic('wa')}Pedir assistência</a>
 <a class="btn btn-line" href="tel:{EMPRESA['tel_link']}">{ic('phone')}Ligar {EMPRESA['telefone']}</a></div>""" if ctas else ""
     return f"""<section class="page-hero"><div class="hero-bg" style="background-image:url('{foto(img, 1800, 65)}')"></div>
 <div class="wrap"><nav aria-label="Migalhas"><ol class="crumbs">{crumbs}</ol></nav>
@@ -549,7 +549,7 @@ def aside(atual=None):
     <div class="contact-line">{ic('phone')}<span><small>Telefone (rede móvel nacional)</small><b>{EMPRESA['telefone']}</b></span></div>
     <div class="contact-line">{ic('mail')}<span><small>Email</small><b>{EMPRESA['email']}</b></span></div>
     {mor}
-    <a class="btn btn-green" href="{wa('Olá AMPLA, preciso de assistência técnica.')}" target="_blank" rel="noopener">{ic('wa')}WhatsApp</a>
+    <a class="btn btn-blue" href="{wa('Olá AMPLA, preciso de assistência técnica.')}" target="_blank" rel="noopener">{ic('wa')}WhatsApp</a>
     <a class="btn btn-line" href="tel:{EMPRESA['tel_link']}">{ic('phone')}Ligar agora</a>
   </div>
   <div class="box"><h3>Serviços</h3><ul class="mini">{links}</ul></div>
@@ -586,7 +586,7 @@ def form_rapido():
   <label class="sr" for="q-serv">Serviço</label><select id="q-serv" name="servico">{opcoes}</select>
   <label class="sr" for="q-local">Localidade</label><input id="q-local" name="localidade" placeholder="Localidade" list="q-zonas">
   <datalist id="q-zonas">{''.join(f"<option>{z}</option>" for z in EMPRESA['zonas'])}</datalist>
-  <button type="submit" class="btn btn-green" data-via="wa">{ic('wa')}Enviar pelo WhatsApp</button>
+  <button type="submit" class="btn btn-blue" data-via="wa">{ic('wa')}Enviar pelo WhatsApp</button>
   <p class="err" role="alert">Indique o nome e o telefone.</p>
   <p class="quick-tel">Ou ligue: <a href="tel:{EMPRESA['tel_link']}">{EMPRESA['telefone']}</a></p>
 </form>"""
@@ -619,7 +619,7 @@ def gerar_inicio():
     <h1>Conforto, eficiência e <em>tecnologia</em> para o seu espaço.</h1>
     <p class="lead">Instalação, reparação e manutenção de ar condicionado, bombas de calor e sistemas solares, em Lisboa, Margem Sul, Santa Maria da Feira e Algarve.</p>
     <div class="btns">
-      <a class="btn btn-green" href="{wa('Olá AMPLA, pretendo informações sobre climatização.')}" target="_blank" rel="noopener">{ic('wa')}Falar no WhatsApp</a>
+      <a class="btn btn-blue" href="{wa('Olá AMPLA, pretendo informações sobre climatização.')}" target="_blank" rel="noopener">{ic('wa')}Falar no WhatsApp</a>
       <a class="btn btn-line" href="tel:{EMPRESA['tel_link']}">{ic('phone')}Ligar {EMPRESA['telefone']}</a>
     </div>
   </div>
@@ -712,7 +712,7 @@ def gerar_servico(s):
         if i == 0:
             seccoes.append(f'<figure><img loading="lazy" src="{foto(s["fotos"][0], 1200)}" alt="{escape(s["nome"])}: trabalho técnico" width="1200" height="675"></figure>')
             seccoes.append(f"""<div class="callout"><h3>Precisa de assistência?</h3><p>Envie a localidade, a marca, o modelo e o problema. Também pode enviar fotografias do equipamento.</p>
-<div class="btns"><a class="btn btn-green" href="{wa('Olá AMPLA, preciso de assistência: ' + s['nome'])}" target="_blank" rel="noopener">{ic('wa')}Pedir pelo WhatsApp</a></div></div>""")
+<div class="btns"><a class="btn btn-blue" href="{wa('Olá AMPLA, preciso de assistência: ' + s['nome'])}" target="_blank" rel="noopener">{ic('wa')}Pedir pelo WhatsApp</a></div></div>""")
         if i == 1 and len(s["fotos"]) > 1:
             seccoes.append(f'<figure><img loading="lazy" src="{foto(s["fotos"][1], 1200)}" alt="{escape(s["nome"])}: equipamentos" width="1200" height="675"></figure>')
     fazemos = "".join(f"<li>{f}</li>" for f in s["fazemos"])
@@ -866,13 +866,12 @@ def gerar_404():
     corpo = f"""<section class="section" style="min-height:60vh;display:flex;align-items:center"><div class="wrap center" style="text-align:center">
 <span class="eyebrow">Erro 404</span><h1 class="h2" style="font-size:clamp(2rem,4vw,3rem)">Página não encontrada</h1>
 <p class="lead-sm" style="margin:12px auto 28px;max-width:520px">A página que procura não existe ou mudou de endereço.</p>
-<div class="btns" style="justify-content:center"><a class="btn btn-green" href="/">Ir para o início</a><a class="btn btn-black" href="/contactos/">Contactos</a></div>
+<div class="btns" style="justify-content:center"><a class="btn btn-blue" href="/">Ir para o início</a><a class="btn btn-black" href="/contactos/">Contactos</a></div>
 </div></section>"""
     html = pagina("/404.html", "Página não encontrada | AMPLA", "A página que procura não existe.", corpo, "")
     return html.replace('content="index,follow,max-image-preview:large"', 'content="noindex"')
 
 
-FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#16A34A"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M32 10v44M13 21l38 22M13 43l38-22M25 14l7 7 7-7M25 50l7-7 7 7"/></g></svg>"""
 
 
 def escrever(caminho, conteudo):
@@ -893,7 +892,6 @@ def main():
     escrever("contactos/index.html", gerar_contactos()); urls.append(("/contactos/", "0.8", "yearly"))
     escrever("politica-de-privacidade/index.html", gerar_privacidade()); urls.append(("/politica-de-privacidade/", "0.2", "yearly"))
     escrever("404.html", gerar_404())
-    escrever("assets/favicon.svg", FAVICON)
     sitemap = "\n".join(f"  <url><loc>{DOMINIO}{u}</loc><lastmod>{HOJE}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>" for u, p, f in urls)
     escrever("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sitemap}\n</urlset>\n')
     escrever("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {DOMINIO}/sitemap.xml\n")
