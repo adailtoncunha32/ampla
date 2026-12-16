@@ -40,17 +40,18 @@
       var d = new FormData(form);
       var nome = (d.get("nome") || "").trim(), tel = (d.get("telefone") || "").trim();
       var err = form.querySelector(".err");
-      if (!nome || !tel) { err.style.display = "block"; (nome ? form.telefone : form.nome).focus(); return; }
+      var faltaNome = form.elements.nome && !nome;
+      if (faltaNome || !tel) { err.style.display = "block"; (faltaNome ? form.elements.nome : form.elements.telefone).focus(); return; }
       err.style.display = "none";
       var linhas = [
         "Pedido de assistência - AMPLA",
-        "Nome: " + nome,
+        nome ? "Nome: " + nome : null,
         "Telefone: " + tel,
         d.get("email") ? "Email: " + d.get("email") : null,
-        "Localidade: " + (d.get("localidade") || "Não indicada"),
+        d.get("localidade") ? "Localidade: " + d.get("localidade") : null,
         "Serviço: " + (d.getAll("servico").join(", ") || "Não indicado"),
         d.get("pedido") ? "Pedido: " + d.get("pedido") : null,
-        "Mensagem: " + ((d.get("mensagem") || "").trim() || "-")
+        (d.get("mensagem") || "").trim() ? "Mensagem: " + d.get("mensagem").trim() : null
       ].filter(Boolean).join("\n");
       if (via === "mail") {
         location.href = "mailto:" + EMPRESA.email + "?subject=" + encodeURIComponent("Pedido de assistência - " + nome) + "&body=" + encodeURIComponent(linhas);

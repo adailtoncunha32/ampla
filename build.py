@@ -18,7 +18,7 @@ VERSAO = format(int((Path(__file__).parent / "assets" / "site.css").stat().st_mt
 EMPRESA = {
     "nome": "AMPLA",
     "nome_completo": "AMPLA — Climatização e Tecnologia",
-    "slogan": "A temperatura certa em cada divisão",
+    "slogan": "Conforto, eficiência e tecnologia para o seu espaço",
     "telefone": "+351 913 975 787",
     "tel_link": "+351913975787",
     "whatsapp": "351913975787",
@@ -591,14 +591,11 @@ def faixa_palavras():
 def form_rapido():
     opcoes = "".join(f"<option>{s['nome']}</option>" for s in SERVICOS)
     return f"""<form class="pedido js-pedido" novalidate aria-labelledby="pedido-t">
-  <div class="pedido-txt"><h2 id="pedido-t">Peça o seu orçamento</h2><p>Preencha e envie. Continuamos a conversa no WhatsApp.</p></div>
-  <div class="campo"><label for="q-nome">Nome</label><input id="q-nome" name="nome" autocomplete="name" required></div>
-  <div class="campo"><label for="q-tel">Telefone</label><input id="q-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+  <div class="pedido-txt"><h2 id="pedido-t">Peça o seu orçamento</h2><p>Escolha o serviço, deixe o telefone e siga para o WhatsApp.</p></div>
   <div class="campo"><label for="q-serv">Serviço</label><select id="q-serv" name="servico">{opcoes}</select></div>
-  <div class="campo"><label for="q-local">Localidade</label><input id="q-local" name="localidade" list="q-zonas"></div>
-  <datalist id="q-zonas">{''.join(f"<option>{z}</option>" for z in EMPRESA['zonas'])}</datalist>
-  <button type="submit" class="btn btn-blue" data-via="wa">Enviar pedido</button>
-  <p class="err" role="alert">Falta o nome ou o telefone.</p>
+  <div class="campo"><label for="q-tel">Telefone</label><input id="q-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+  <button type="submit" class="btn btn-blue" data-via="wa">{ic('wa')}Enviar pedido</button>
+  <p class="err" role="alert">Falta o telefone.</p>
 </form>"""
 
 
@@ -623,8 +620,8 @@ HERO_INICIO = "1761330440311-16e160cad236"
 def gerar_inicio():
     corpo = f"""
 <section class="abre"><div class="abre-txt">
-    <h1>A temperatura certa em cada divisão.</h1>
-    <p>Instalamos, reparamos e cuidamos do ar condicionado, do aquecimento e da água quente da sua casa ou empresa.</p>
+    <h1>Conforto, eficiência e tecnologia para o seu espaço</h1>
+    <p>Climatização e soluções técnicas para casas, empresas e espaços comerciais.</p>
     <div class="btns"><a class="btn btn-blue" href="#pedido">Pedir orçamento</a>
     <a class="btn btn-claro" href="{wa('Olá Ampla, pretendo informações.')}" target="_blank" rel="noopener">{ic('wa')}Falar no WhatsApp</a></div>
   </div>

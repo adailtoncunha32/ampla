@@ -587,3 +587,9 @@ h1{line-height:1.04}
   .topo-lado{display:none}
   .marca,.marca img{width:152px;height:152px}
 }
+
+/* ===== abertura nova e pedido curto ===== */
+.abre h1{font-size:clamp(2.5rem,4.4vw,4rem)}
+.pedido{grid-template-columns:1.5fr 1.2fr 1fr auto}
+@media (max-width:1080px){.pedido{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.pedido{grid-template-columns:1fr}}
