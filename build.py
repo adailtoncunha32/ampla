@@ -35,7 +35,7 @@ EMPRESA = {
 
 
 # Endereço onde o site está publicado agora (para as imagens de partilha). Mudar para DOMINIO ao ligar o domínio.
-PUBLICADO = "https://ampla-lilac.vercel.app"
+PUBLICADO = "https://amplaclimatizacao.pt"
 
 
 def foto(pid, w=1200, q=70):
