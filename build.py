@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 RAIZ = Path(__file__).parent
-DOMINIO = "https://reparacaoclimatizacao.pt"
+DOMINIO = "https://amplaclimatizacao.pt"
 HOJE = date.today().isoformat()
 VERSAO = format(int((Path(__file__).parent / "assets" / "site.css").stat().st_mtime), "x")
 

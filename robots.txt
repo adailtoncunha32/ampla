@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://reparacaoclimatizacao.pt/sitemap.xml
+Sitemap: https://amplaclimatizacao.pt/sitemap.xml
