@@ -542,7 +542,7 @@ h1{line-height:1.04}
 .grey{background:#fff;position:relative}
 .grey::before{content:"";position:absolute;top:0;left:max(24px,calc((100% - var(--wrap))/2 + 24px));right:max(24px,calc((100% - var(--wrap))/2 + 24px));height:1px;background:var(--line)}
 .guia{border:1px solid var(--line)}
-.inicio{--claro:#EAF3FF;--line:#CFDDEF;background:var(--claro)}
+.inicio{--claro:#DCEBFF;--line:#BFD3EE;--muted:#4A5568;background:var(--claro)}
 .inicio .site-header,.inicio .marquee,.inicio .grey{background:var(--claro)}
 
 /* ===== rodapé curto ===== */
@@ -563,3 +563,27 @@ h1{line-height:1.04}
   .foot-links{gap:6px 16px;margin-top:8px}
 }
 @media (max-width:1080px){.inicio .site-header .menu{background:var(--claro)}}
+
+/* ===== cabeçalho: marca maior, contactos de um lado e moradas do outro ===== */
+.site-header{top:-196px}
+.topo-marca{display:grid;grid-template-columns:1fr auto 1fr;gap:40px;align-items:center;height:196px}
+.marca{width:176px;padding:0}
+.marca img{width:176px;height:176px}
+.topo-lado{display:grid;gap:18px;justify-content:start}
+.topo-dir{justify-content:end}
+.topo-lado a{display:flex;gap:12px;align-items:center;color:var(--black)}
+.topo-lado svg{width:42px;height:42px;padding:11px;border-radius:50%;background:var(--blue);color:#fff;flex:none}
+.topo-lado b{display:block;font-weight:600;font-size:1rem;line-height:1.3}
+.topo-lado small{display:block;color:var(--muted);font-size:.86rem;line-height:1.35}
+.topo-lado a:hover b{color:var(--blue-d)}
+@media (min-width:1081px){
+  .nav-tel{display:none}
+  .site-header .nav{border-top:1px solid var(--line)}
+  .abre{min-height:min(620px,calc(100vh - 320px))}
+}
+@media (max-width:1080px){
+  .site-header{top:-170px}
+  .topo-marca{display:block;height:170px;padding-top:12px}
+  .topo-lado{display:none}
+  .marca,.marca img{width:152px;height:152px}
+}

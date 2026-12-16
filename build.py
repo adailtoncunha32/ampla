@@ -386,7 +386,16 @@ def cabecalho(atual):
                 f'{ic("chev", chr(32) + "class=" + chr(34) + "chev" + chr(34))}</button><div class="sub">{sub}</div></li>')
     return f"""<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
 <header class="site-header">
-<a href="/" class="marca" aria-label="Ampla, página inicial"><img src="/assets/ampla-logo.svg" alt="AMPLA, Climatização e Tecnologia" width="132" height="132"></a>
+<div class="wrap topo-marca">
+  <div class="topo-lado">
+    <a href="tel:{EMPRESA['tel_link']}">{ic('phone')}<span><b>{EMPRESA['telefone']}</b><small>Chamada para rede móvel nacional</small></span></a>
+    <a href="mailto:{EMPRESA['email']}">{ic('mail')}<span><b>{EMPRESA['email']}</b><small>Envie-nos o seu pedido</small></span></a>
+  </div>
+  <a href="/" class="marca" aria-label="Ampla, página inicial"><img src="/assets/ampla-logo.svg" alt="AMPLA, Climatização e Tecnologia" width="176" height="176"></a>
+  <div class="topo-lado topo-dir">
+    {''.join(f"<a href='/contactos/'>{ic('pin')}<span><b>{m['local']}</b><small>{m['rua'].split(',')[0]}</small></span></a>" for m in EMPRESA['moradas'])}
+  </div>
+</div>
 <div class="wrap nav">
   <ul class="menu" id="menu">
     {item('Início', '/', 'inicio', ' class="so-movel"')}
