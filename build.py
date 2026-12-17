@@ -829,13 +829,13 @@ def gerar_privacidade():
         ("Segurança",
          ["Adotamos medidas técnicas e organizativas adequadas para proteger os seus dados contra perda, acesso não autorizado ou divulgação indevida."]),
         ("Alterações a esta política",
-         ["Podemos atualizar esta política sempre que necessário. A data da última atualização aparece no fim desta página."]),
+         ["Podemos atualizar esta política sempre que necessário."]),
     ]
     corpo_txt = "".join(f"<h2>{h}</h2>" + "".join(f"<p>{x}</p>" for x in ps) for h, ps in sec)
     corpo = f"""
 {hero_interior('Política de Privacidade', 'Como a AMPLA trata os dados pessoais que nos envia através deste site, de acordo com o RGPD.', '1698479603408-1a66a6d9e80f', migalhas, 'Privacidade', ctas=False)}
 <section class="section"><div class="wrap content-grid">
-  <article class="prose">{corpo_txt}<p style="color:var(--muted);margin-top:28px">Última atualização: {data_pt(HOJE)}.</p></article>
+  <article class="prose">{corpo_txt}</article>
   {aside()}
 </div></section>
 """
