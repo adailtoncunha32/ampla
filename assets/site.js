@@ -23,10 +23,6 @@
     });
   });
 
-  /* Ano no rodapé */
-  var ano = document.getElementById("ano");
-  if (ano) ano.textContent = new Date().getFullYear();
-
   /* Formulários de pedido: enviam por WhatsApp ou email, já preenchidos */
   document.querySelectorAll("form.js-pedido").forEach(function (form) {
     var pre = new URLSearchParams(location.search).get("servico");

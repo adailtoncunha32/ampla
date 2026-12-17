@@ -347,7 +347,6 @@ def schema_empresa():
         "image": PUBLICADO + foto(SERVICOS[0]["hero"]),
         "telephone": EMPRESA["telefone"],
         "email": EMPRESA["email"],
-        "foundingDate": EMPRESA["fundacao"],
         "address": morada(principal),
         "department": [{"@type": "HVACBusiness", "name": f"AMPLA {feira['local']}", "telephone": EMPRESA["telefone"],
                         "address": morada(feira)}],
@@ -423,7 +422,7 @@ def rodape():
       <li><a href="mailto:{EMPRESA['email']}">{EMPRESA['email']}</a></li></ul></div>
     <div class="foot-moradas"><h3>Moradas</h3><ul>{moradas}</ul></div>
   </div>
-  <div class="foot-bottom"><span>© <span id="ano">{date.today().year}</span> {EMPRESA['nome_completo']}. Todos os direitos reservados.</span><span class="foot-links"><a href="/sobre/">Sobre</a><a href="/contactos/">Contactos</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações</a></span></div>
+  <div class="foot-bottom"><span>{EMPRESA['nome_completo']}. Todos os direitos reservados.</span><span class="foot-links"><a href="/sobre/">Sobre</a><a href="/contactos/">Contactos</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações</a></span></div>
 </div></footer>
 <a class="float-wa" href="{wa('Olá AMPLA, preciso de assistência técnica.')}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">{ic('wa')}</a>
 <nav class="mbar" aria-label="Contacto rápido"><a href="tel:{EMPRESA['tel_link']}">{ic('phone')}Ligar</a><a href="{wa('Olá AMPLA, preciso de assistência técnica.')}" target="_blank" rel="noopener">{ic('wa')}WhatsApp</a></nav>"""
@@ -746,12 +745,11 @@ def gerar_servico(s):
 def gerar_sobre():
     migalhas = [("Início", "/"), ("Sobre", "/sobre/")]
     corpo = f"""
-{hero_interior('Sobre a AMPLA', 'Uma equipa técnica que trata do frio, do calor e da água quente desde ' + EMPRESA['fundacao'] + '.', '1642749776312-aa42ce20c9f5', migalhas, 'Quem somos')}
+{hero_interior('Sobre a AMPLA', 'Uma equipa técnica que trata do frio, do calor e da água quente.', '1642749776312-aa42ce20c9f5', migalhas, 'Quem somos')}
 <section class="section"><div class="wrap split">
-  <div class="split-media reveal"><img loading="lazy" src="{foto('1792799888905-8696bd32a11a', 1000)}" alt="Técnico a reparar uma unidade exterior de ar condicionado" width="1000" height="800">
-    <div class="badge"><b>{EMPRESA['fundacao']}</b><span>Fundação da AMPLA</span></div></div>
+  <div class="split-media reveal"><img loading="lazy" src="{foto('1792799888905-8696bd32a11a', 1000)}" alt="Técnico a reparar uma unidade exterior de ar condicionado" width="1000" height="800"></div>
   <div class="reveal"><h2 class="h2">Gostamos de deixar as coisas a funcionar.</h2>
-    <p class="lead-sm">A Ampla nasceu em {EMPRESA['fundacao']}. Hoje instalamos e reparamos ar condicionado, bombas de calor, sistemas VRV/VRF, painéis solares e caldeiras.</p>
+    <p class="lead-sm">Instalamos e reparamos ar condicionado, bombas de calor, sistemas VRV/VRF, painéis solares e caldeiras.</p>
     <p class="lead-sm" style="margin-top:14px">Tanto vamos a um apartamento com uma só unidade como a um edifício com dezenas. Em todos começamos da mesma forma: ouvir, medir e só depois propor.</p>
   </div>
 </div></section>
@@ -773,8 +771,8 @@ def gerar_sobre():
 """
     sobre = {"@context": "https://schema.org", "@type": "AboutPage", "name": "Sobre a AMPLA", "url": f"{DOMINIO}/sobre/",
              "about": {"@id": f"{DOMINIO}/#empresa"}}
-    return pagina("/sobre/", "Sobre a AMPLA | Climatização e Tecnologia desde 2016",
-                  "Conheça a AMPLA, empresa fundada em 2016, especializada em ar condicionado, bombas de calor, VRV/VRF, painéis solares e aquecimento de águas para casas e empresas.",
+    return pagina("/sobre/", "Sobre a AMPLA | Climatização e Tecnologia",
+                  "Conheça a AMPLA, empresa especializada em ar condicionado, bombas de calor, VRV/VRF, painéis solares e aquecimento de águas para casas e empresas.",
                   corpo, "sobre", [sobre, schema_migalhas(migalhas)])
 
 
