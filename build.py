@@ -73,6 +73,9 @@ ICONES = """<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
 <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2A11.8 11.8 0 0 0 12 .2C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7a11.8 11.8 0 0 0 5.6 1.4c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.3z"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="f-pt" viewBox="0 0 30 20"><rect width="12" height="20" fill="#046A38"/><rect x="12" width="18" height="20" fill="#DA291C"/><circle cx="12" cy="10" r="4.4" fill="#FFE900"/><circle cx="12" cy="10" r="2.6" fill="#DA291C"/><path d="M10.6 8.6h2.8v2.4a1.4 1.4 0 0 1-2.8 0z" fill="#fff"/></symbol>
+<symbol id="f-gb" viewBox="0 0 60 30"><clipPath id="f-gb-c"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#f-gb-c)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></symbol>
+<symbol id="f-es" viewBox="0 0 30 20"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></symbol>
 <symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></symbol>
 </svg>"""
 
@@ -368,7 +371,36 @@ def schema_faq(faq):
             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
 
 
-def cabecalho(atual):
+IDIOMAS = [("pt", "pt-PT", "PT", "Português", "f-pt", "Idioma"), ("en", "en", "EN", "English", "f-gb", "Language"), ("es", "es", "ES", "Español", "f-es", "Idioma")]
+
+
+def url_idioma(caminho, lingua):
+    """Endereço da mesma página noutro idioma (o português fica na raiz)."""
+    if caminho == "/404.html":
+        caminho = "/"
+    return caminho if lingua == "pt" else f"/{lingua}{caminho}"
+
+
+def seletor(caminho, lingua="pt"):
+    atual = next(i for i in IDIOMAS if i[0] == lingua)
+    opcoes = "".join(
+        f'<li><a href="{url_idioma(caminho, c)}" hreflang="{h}" lang="{h}"{' aria-current="true"' if c == lingua else ''}>'
+        f'<svg class="bandeira" aria-hidden="true"><use href="#{f}"/></svg>{nome}</a></li>'
+        for c, h, _, nome, f, _ in IDIOMAS)
+    return (f'<!--idioma--><div class="idioma"><button type="button" class="idioma-btn" aria-expanded="false" '
+            f'aria-label="{atual[5]}: {atual[3]}"><svg class="bandeira" aria-hidden="true"><use href="#{atual[4]}"/></svg>'
+            f'<span>{atual[2]}</span>{ic("chev", " class=" + chr(34) + "chev" + chr(34))}</button>'
+            f'<ul class="idioma-lista">{opcoes}</ul></div><!--/idioma-->')
+
+
+def alternativas(caminho):
+    if caminho == "/404.html":
+        return ""
+    ls = [f'<link rel="alternate" hreflang="{h}" href="{DOMINIO}{url_idioma(caminho, c)}">' for c, h, *_ in IDIOMAS]
+    return "\n".join(ls + [f'<link rel="alternate" hreflang="x-default" href="{DOMINIO}{caminho}">'])
+
+
+def cabecalho(atual, caminho="/"):
     area_atual = next((a["id"] for a in AREAS if atual == a["id"] or atual in a["servicos"]), "")
 
     def item(nome, url, chave, classe=""):
@@ -402,7 +434,7 @@ def cabecalho(atual):
     {item('Sobre', '/sobre/', 'sobre')}
     {item('Contactos', '/contactos/', 'contactos')}
   </ul>
-  <div class="nav-cta"><a class="nav-tel" href="tel:{EMPRESA['tel_link']}">{EMPRESA['telefone'].replace('+351 ', '')}</a><a class="btn btn-blue" href="/contactos/">Pedir orçamento</a>
+  <div class="nav-cta">{seletor(caminho)}<a class="nav-tel" href="tel:{EMPRESA['tel_link']}">{EMPRESA['telefone'].replace('+351 ', '')}</a><a class="btn btn-blue" href="/contactos/">Pedir orçamento</a>
   <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">{ic('menu')}</button></div>
 </div></header>"""
 
@@ -442,6 +474,7 @@ def pagina(caminho, title, description, corpo, atual, schemas=(), imagem=None, t
 <meta name="description" content="{escape(description)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{url}">
+{alternativas(caminho)}
 <meta name="theme-color" content="#0A0A0A">
 <meta property="og:type" content="{tipo}">
 <meta property="og:locale" content="pt_PT">
@@ -462,7 +495,7 @@ def pagina(caminho, title, description, corpo, atual, schemas=(), imagem=None, t
 </head>
 <body{' class="inicio"' if atual == "inicio" else ""}>
 {ICONES}
-{cabecalho(atual)}
+{cabecalho(atual, caminho)}
 <main id="conteudo">
 {corpo}
 </main>
@@ -880,10 +913,23 @@ def main():
     escrever("contactos/index.html", gerar_contactos()); urls.append(("/contactos/", "0.8", "yearly"))
     escrever("politica-de-privacidade/index.html", gerar_privacidade()); urls.append(("/politica-de-privacidade/", "0.2", "yearly"))
     escrever("404.html", gerar_404())
-    sitemap = "\n".join(f"  <url><loc>{DOMINIO}{u}</loc><lastmod>{HOJE}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>" for u, p, f in urls)
-    escrever("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sitemap}\n</urlset>\n')
+    # Versões em inglês e espanhol, criadas a partir das páginas portuguesas acima.
+    import sys
+    sys.path.insert(0, str(RAIZ))
+    import idiomas
+    traduzidas = idiomas.gerar(RAIZ, DOMINIO, [u for u, _, _ in urls], seletor)
+    linguas = ["pt"] + sorted({c.split("/")[1] for c in traduzidas})
+
+    def entrada(u, p, f, lingua):
+        alt = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{DOMINIO}{url_idioma(u, c)}"/>'
+                      for c, h, *_ in IDIOMAS if c in linguas)
+        return (f"  <url><loc>{DOMINIO}{url_idioma(u, lingua)}</loc>{alt}<lastmod>{HOJE}</lastmod>"
+                f"<changefreq>{f}</changefreq><priority>{p}</priority></url>")
+    sitemap = "\n".join(entrada(u, p, f, lingua) for lingua in linguas for u, p, f in urls)
+    escrever("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+             f'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{sitemap}\n</urlset>\n')
     escrever("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {DOMINIO}/sitemap.xml\n")
-    print(f"{len(urls)} páginas geradas + 404, sitemap.xml e robots.txt")
+    print(f"{len(urls)} páginas em português + {len(traduzidas)} traduzidas + 404, sitemap.xml e robots.txt")
 
 
 if __name__ == "__main__":

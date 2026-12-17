@@ -23,6 +23,32 @@
     });
   });
 
+  /* Seletor de idioma */
+  document.querySelectorAll(".idioma").forEach(function (box) {
+    var b = box.querySelector(".idioma-btn");
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var aberto = box.classList.toggle("open");
+      b.setAttribute("aria-expanded", aberto);
+    });
+  });
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll(".idioma.open").forEach(function (box) {
+      if (!box.contains(e.target)) { box.classList.remove("open"); box.querySelector(".idioma-btn").setAttribute("aria-expanded", "false"); }
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") document.querySelectorAll(".idioma.open").forEach(function (box) { box.classList.remove("open"); box.querySelector(".idioma-btn").setAttribute("aria-expanded", "false"); });
+  });
+
+  /* Textos das mensagens de pedido em cada idioma */
+  var LING = (document.documentElement.lang || "pt").slice(0, 2);
+  var T = {
+    pt: { titulo: "Pedido de assistência - AMPLA", assunto: "Pedido de assistência - ", nome: "Nome", tel: "Telefone", email: "Email", local: "Localidade", serv: "Serviço", nao: "Não indicado", pedido: "Pedido", msg: "Mensagem" },
+    en: { titulo: "Service request - AMPLA", assunto: "Service request - ", nome: "Name", tel: "Phone", email: "Email", local: "Location", serv: "Service", nao: "Not specified", pedido: "Request", msg: "Message" },
+    es: { titulo: "Solicitud de asistencia - AMPLA", assunto: "Solicitud de asistencia - ", nome: "Nombre", tel: "Teléfono", email: "Email", local: "Localidad", serv: "Servicio", nao: "No indicado", pedido: "Solicitud", msg: "Mensaje" }
+  }[LING] || null;
+
   /* Formulários de pedido: enviam por WhatsApp ou email, já preenchidos */
   document.querySelectorAll("form.js-pedido").forEach(function (form) {
     var pre = new URLSearchParams(location.search).get("servico");
@@ -39,18 +65,19 @@
       var faltaNome = form.elements.nome && !nome;
       if (faltaNome || !tel) { err.style.display = "block"; (faltaNome ? form.elements.nome : form.elements.telefone).focus(); return; }
       err.style.display = "none";
+      var t = T || { titulo: "Pedido de assistência - AMPLA", assunto: "Pedido de assistência - ", nome: "Nome", tel: "Telefone", email: "Email", local: "Localidade", serv: "Serviço", nao: "Não indicado", pedido: "Pedido", msg: "Mensagem" };
       var linhas = [
-        "Pedido de assistência - AMPLA",
-        nome ? "Nome: " + nome : null,
-        "Telefone: " + tel,
-        d.get("email") ? "Email: " + d.get("email") : null,
-        d.get("localidade") ? "Localidade: " + d.get("localidade") : null,
-        "Serviço: " + (d.getAll("servico").join(", ") || "Não indicado"),
-        d.get("pedido") ? "Pedido: " + d.get("pedido") : null,
-        (d.get("mensagem") || "").trim() ? "Mensagem: " + d.get("mensagem").trim() : null
+        t.titulo,
+        nome ? t.nome + ": " + nome : null,
+        t.tel + ": " + tel,
+        d.get("email") ? t.email + ": " + d.get("email") : null,
+        d.get("localidade") ? t.local + ": " + d.get("localidade") : null,
+        t.serv + ": " + (d.getAll("servico").join(", ") || t.nao),
+        d.get("pedido") ? t.pedido + ": " + d.get("pedido") : null,
+        (d.get("mensagem") || "").trim() ? t.msg + ": " + d.get("mensagem").trim() : null
       ].filter(Boolean).join("\n");
       if (via === "mail") {
-        location.href = "mailto:" + EMPRESA.email + "?subject=" + encodeURIComponent("Pedido de assistência - " + nome) + "&body=" + encodeURIComponent(linhas);
+        location.href = "mailto:" + EMPRESA.email + "?subject=" + encodeURIComponent(t.assunto + nome) + "&body=" + encodeURIComponent(linhas);
       } else {
         window.open(waLink(linhas), "_blank", "noopener");
       }
