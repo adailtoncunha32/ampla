@@ -1,0 +1,26 @@
+# AMPLA — configuração para servidor Apache/cPanel (equivale ao vercel.json)
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Sempre https e sem www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://amplaclimatizacao.pt%{REQUEST_URI} [R=301,L]
+# Endereço antigo
+RewriteRule ^caldeiras-e-esquentadores/?$ /caldeiras/ [R=301,L]
+# Ficheiros de trabalho que não devem ficar públicos
+RewriteRule ^(build|idiomas|logotipos|impressao)\.py$ - [F,L]
+RewriteRule ^(traducoes|logotipos)(/|$) - [F,L]
+RewriteRule ^(README\.md|vercel\.json|\.vercelignore)$ - [F,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
